@@ -86,10 +86,15 @@ const frameClasses = computed(() => {
         />
       </div>
 
-      <!-- Optional subtle clinical vignette & scanlines matching anime HUD style -->
+      <!-- Optional subtle clinical vignette, scanlines & drifting HUD scan beam -->
       <div
         v-if="showScanlines"
         class="absolute inset-0 bg-scanlines opacity-20 pointer-events-none"
+        aria-hidden="true"
+      />
+      <div
+        v-if="showScanlines"
+        class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-transparent via-[#34d3aa]/16 to-transparent border-b border-[#34d3aa]/30 animate-hud-scan pointer-events-none"
         aria-hidden="true"
       />
       <div

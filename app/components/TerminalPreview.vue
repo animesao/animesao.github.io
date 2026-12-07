@@ -251,7 +251,8 @@ async function copyCommand() {
         <div
           v-for="(line, idx) in currentTab.lines"
           :key="`${currentTab.id}-${idx}`"
-          class="flex items-start gap-2.5 whitespace-pre-wrap"
+          class="flex items-start gap-2.5 whitespace-pre-wrap animate-term-line"
+          :style="{ animationDelay: `${idx * 42}ms` }"
         >
           <template v-if="line.type === 'cmd'">
             <span class="text-[#34d3aa] font-bold select-none shrink-0">$</span>

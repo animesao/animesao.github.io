@@ -143,6 +143,7 @@ useSeoMeta({
           <!-- Key Takeaways -->
           <section
             v-if="note.takeaways"
+            v-reveal
             class="border border-[#34d3aa]/30 bg-[#34d3aa]/[0.05] p-6 space-y-3"
           >
             <div class="flex items-center gap-2 text-[#34d3aa] font-mono text-xs font-semibold uppercase tracking-[0.14em]">
@@ -170,6 +171,7 @@ useSeoMeta({
               v-for="(section, sIdx) in note.sections"
               :id="`section-${sIdx + 1}`"
               :key="sIdx"
+              v-reveal
               class="space-y-4 scroll-mt-24"
             >
               <h2
@@ -248,7 +250,7 @@ useSeoMeta({
 
             <NuxtLink
               :to="localePath(`/projects/${note.relatedProjectSlug}`)"
-              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#ebe9d3] text-[#070f0f] font-mono text-xs font-bold hover:bg-[#f6f5e6] transition-colors cut-corner-sm"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#ebe9d3] text-[#070f0f] font-mono text-xs font-bold hover:bg-[#f6f5e6] transition-all duration-200 hover:-translate-y-0.5 cut-corner-sm btn-sheen interactive-tap active:scale-[0.98]"
             >
               <span>{{ note.relatedProjectLabel[locale as 'ru' | 'en'] }}</span>
               <UIcon

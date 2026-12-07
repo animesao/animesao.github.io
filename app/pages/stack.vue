@@ -49,7 +49,7 @@ useSeoMeta({
       <div class="flex flex-wrap items-center gap-2 pt-2 text-xs font-mono">
         <button
           type="button"
-          class="px-3 py-1.5 border transition-colors cursor-pointer"
+          class="px-3 py-1.5 border transition-all duration-150 cursor-pointer interactive-tap active:scale-[0.97]"
           :class="statusFilter === 'all'
             ? 'bg-[#ebe9d3] text-[#070f0f] border-[#ebe9d3] font-bold'
             : 'bg-[#0c1717] text-[#c1d3cb] border-[#bee4d8]/15 hover:border-[#34d3aa]/45'"
@@ -60,7 +60,7 @@ useSeoMeta({
 
         <button
           type="button"
-          class="inline-flex items-center gap-2 px-3 py-1.5 border transition-colors cursor-pointer"
+          class="inline-flex items-center gap-2 px-3 py-1.5 border transition-all duration-150 cursor-pointer interactive-tap active:scale-[0.97]"
           :class="statusFilter === 'in-projects'
             ? 'bg-[#34d3aa]/20 text-[#34d3aa] border-[#34d3aa] font-semibold'
             : 'bg-[#34d3aa]/8 text-[#34d3aa] border-[#34d3aa]/30 hover:border-[#34d3aa]/60'"
@@ -72,7 +72,7 @@ useSeoMeta({
 
         <button
           type="button"
-          class="inline-flex items-center gap-2 px-3 py-1.5 border transition-colors cursor-pointer"
+          class="inline-flex items-center gap-2 px-3 py-1.5 border transition-all duration-150 cursor-pointer interactive-tap active:scale-[0.97]"
           :class="statusFilter === 'current-stack'
             ? 'bg-[#ebe9d3]/22 text-[#ebe9d3] border-[#ebe9d3] font-semibold'
             : 'bg-[#ebe9d3]/8 text-[#ebe9d3] border-[#ebe9d3]/28 hover:border-[#ebe9d3]/60'"
@@ -84,7 +84,7 @@ useSeoMeta({
 
         <button
           type="button"
-          class="inline-flex items-center gap-2 px-3 py-1.5 border transition-colors cursor-pointer"
+          class="inline-flex items-center gap-2 px-3 py-1.5 border transition-all duration-150 cursor-pointer interactive-tap active:scale-[0.97]"
           :class="statusFilter === 'learning'
             ? 'bg-[#7dd3fc]/20 text-[#7dd3fc] border-[#7dd3fc] font-semibold'
             : 'bg-[#7dd3fc]/8 text-[#7dd3fc] border-[#7dd3fc]/30 hover:border-[#7dd3fc]/60'"
@@ -107,8 +107,9 @@ useSeoMeta({
     <!-- Tech Categories -->
     <div class="space-y-14">
       <section
-        v-for="category in visibleCategories"
+        v-for="(category, cIdx) in visibleCategories"
         :key="category.id"
+        v-reveal="cIdx * 60"
         class="space-y-5"
       >
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
@@ -128,7 +129,9 @@ useSeoMeta({
           </span>
         </div>
 
-        <div
+        <TransitionGroup
+          name="list"
+          tag="div"
           class="grid grid-cols-1 gap-4"
           :class="category.items.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3'"
         >
@@ -137,7 +140,7 @@ useSeoMeta({
             :key="item.id"
             :item="item"
           />
-        </div>
+        </TransitionGroup>
       </section>
     </div>
   </div>

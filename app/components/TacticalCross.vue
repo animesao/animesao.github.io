@@ -4,11 +4,13 @@ withDefaults(
     tone?: 'mint' | 'cream' | 'signal' | 'muted'
     centerDot?: boolean
     size?: number
+    spin?: boolean
   }>(),
   {
     tone: 'mint',
     centerDot: false,
-    size: 14
+    size: 14,
+    spin: false
   }
 )
 
@@ -27,7 +29,8 @@ const fillMap = {
     viewBox="0 0 16 16"
     fill="none"
     aria-hidden="true"
-    class="shrink-0"
+    class="shrink-0 transition-transform duration-300 ease-out"
+    :class="spin ? 'animate-cross-spin' : 'group-hover:rotate-90'"
   >
     <!-- 4-segment hollow tactical cross echoing the avatar's headband & sleeve insignia -->
     <rect

@@ -24,10 +24,10 @@ const statusClasses = computed(() => {
 </script>
 
 <template>
-  <article class="flex flex-col border border-[#bee4d8]/12 bg-[#0c1717] hover:bg-[#102020] hover:border-[#34d3aa]/40 transition-colors duration-200 p-5 group">
+  <article class="flex flex-col border border-[#bee4d8]/12 bg-[#0c1717] hover:bg-[#102020] hover:border-[#34d3aa]/45 card-hover-lift p-5 group">
     <header class="flex items-start justify-between gap-3 mb-3">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 border border-[#bee4d8]/15 bg-[#070f0f] text-[#ebe9d3] group-hover:text-[#34d3aa] group-hover:border-[#34d3aa]/40 transition-colors inline-flex items-center justify-center shrink-0">
+        <div class="w-9 h-9 border border-[#bee4d8]/15 bg-[#070f0f] text-[#ebe9d3] group-hover:text-[#34d3aa] group-hover:border-[#34d3aa]/45 group-hover:scale-105 transition-all duration-200 inline-flex items-center justify-center shrink-0">
           <UIcon
             :name="item.icon"
             class="w-4 h-4"
