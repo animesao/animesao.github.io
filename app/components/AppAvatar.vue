@@ -4,11 +4,17 @@ import { ref, computed } from 'vue'
 const props = withDefaults(
   defineProps<{
     size?: 'sm' | 'md' | 'lg' | 'xl'
-    showStatus?: boolean
+    variant?: 'square' | 'portrait' | 'wide'
+    showScanlines?: boolean
+    showBrackets?: boolean
+    alt?: string
   }>(),
   {
     size: 'md',
-    showStatus: true
+    variant: 'square',
+    showScanlines: false,
+    showBrackets: true,
+    alt: 'animesao avatar'
   }
 )
 
@@ -33,54 +39,64 @@ function onImageError() {
   }
 }
 
-const sizeClasses = computed(() => {
+const frameClasses = computed(() => {
+  if (props.variant === 'wide') {
+    return 'w-full aspect-[16/10]'
+  }
+  if (props.variant === 'portrait') {
+    return 'w-full aspect-[4/3] sm:aspect-[16/11]'
+  }
   switch (props.size) {
     case 'sm':
-      return 'w-8 h-8 rounded-lg'
+      return 'w-9 h-9'
     case 'lg':
-      return 'w-16 h-16 rounded-2xl'
+      return 'w-20 h-20'
     case 'xl':
-      return 'w-24 h-24 sm:w-28 sm:h-28 rounded-2xl'
+      return 'w-28 h-28 sm:w-32 sm:h-32'
     case 'md':
     default:
-      return 'w-12 h-12 rounded-xl'
+      return 'w-12 h-12'
   }
 })
 </script>
 
 <template>
-  <div class="relative inline-flex shrink-0 select-none group">
-    <!-- Outer refined dark-gray frame with subtle top sheen and amber hover glow -->
-    <div
-      class="relative overflow-hidden border border-white/[0.12] bg-[#14161f] card-sheen shadow-lg shadow-black/50 flex items-center justify-center p-0.5 transition-all duration-300 group-hover:border-amber-500/60 group-hover:shadow-amber-500/10"
-      :class="sizeClasses"
-    >
-      <!-- Custom avatar image -->
+  <div
+    class="relative overflow-hidden bg-[#0c1717] border border-[#bee4d8]/15 select-none group"
+    :class="[frameClasses, showBrackets ? 'p-1 hud-corners' : '']"
+  >
+    <div class="relative w-full h-full overflow-hidden bg-[#070f0f]">
       <img
         v-if="hasValidImage"
         :src="currentSrc"
-        alt="animesao avatar"
-        class="w-full h-full object-cover rounded-[inherit] transition-transform duration-300 group-hover:scale-105"
+        :alt="alt"
+        class="w-full h-full object-cover object-[50%_20%] transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         loading="eager"
         @error="onImageError"
       >
 
-      <!-- Fallback Monogram if image failed or empty -->
       <div
         v-else
-        class="w-full h-full rounded-[inherit] bg-gradient-to-br from-[#1b1e2a] to-[#0a0b0f] flex items-center justify-center font-mono font-bold text-amber-400 text-lg"
+        class="w-full h-full bg-gradient-to-br from-[#122626] to-[#070f0f] flex flex-col items-center justify-center gap-2 font-display font-bold text-[#34d3aa] text-2xl"
       >
         <span>A</span>
+        <TacticalCross
+          tone="cream"
+          :size="12"
+        />
       </div>
-    </div>
 
-    <!-- Live indicator dot with compositor pulse -->
-    <span
-      v-if="showStatus"
-      class="absolute -bottom-1 -right-1 flex h-3.5 w-3.5"
-    >
-      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-      <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-[#0d0e12]" />
-    </span>
+      <!-- Optional subtle clinical vignette & scanlines matching anime HUD style -->
+      <div
+        v-if="showScanlines"
+        class="absolute inset-0 bg-scanlines opacity-20 pointer-events-none"
+        aria-hidden="true"
+      />
+      <div
+        v-if="variant !== 'square'"
+        class="absolute inset-0 bg-gradient-to-t from-[#070f0f]/80 via-transparent to-[#070f0f]/20 pointer-events-none"
+        aria-hidden="true"
+      />
+    </div>
   </div>
 </template>

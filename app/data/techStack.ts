@@ -19,6 +19,8 @@ export interface TechItem {
 
 export interface TechCategory {
   id: string
+  code: string
+  katakana: string
   title: {
     ru: string
     en: string
@@ -33,12 +35,14 @@ export interface TechCategory {
 export const techStackData: TechCategory[] = [
   {
     id: 'languages',
+    code: '01',
+    katakana: '言語',
     title: {
       ru: 'Языки программирования',
       en: 'Programming Languages'
     },
     description: {
-      ru: 'Ключевые языки реализации проектов, системных рантаймов и веб-приложений.',
+      ru: 'Ключевые языки реализации системных рантаймов, демонов и веб-приложений.',
       en: 'Core implementation languages across systems engineering and full-stack applications.'
     },
     items: [
@@ -80,8 +84,8 @@ export const techStackData: TechCategory[] = [
         category: 'languages',
         status: 'learning',
         statusLabel: {
-          ru: 'Эксперименты и автоматизация',
-          en: 'Experiments & Automation'
+          ru: 'Эксперименты и скрипты',
+          en: 'Experiments & Scripts'
         },
         context: {
           ru: 'Применяется для прикладного скриптинга, автоматизации рутинных задач, вспомогательных ботов и исследования алгоритмов.',
@@ -100,7 +104,7 @@ export const techStackData: TechCategory[] = [
           en: 'In Projects'
         },
         context: {
-          ru: 'Семантическая разметка, CSS переменные, тёмная тема, адаптивные сетки и доступность (a11y).',
+          ru: 'Семантическая разметка, CSS-переменные, тёмная тема, адаптивные сетки и доступность (a11y).',
           en: 'Semantic markup, CSS custom properties, native dark mode, responsive layouts, and accessibility standards.'
         },
         icon: 'i-simple-icons-html5',
@@ -110,9 +114,11 @@ export const techStackData: TechCategory[] = [
   },
   {
     id: 'web',
+    code: '02',
+    katakana: 'ウェブ',
     title: {
-      ru: 'Веб-разработка и интерфейсы',
-      en: 'Web Development & Interfaces'
+      ru: 'Веб-разработка и данные',
+      en: 'Web & Data Layer'
     },
     description: {
       ru: 'Инструменты построения интерфейсов, серверных приложений и баз данных.',
@@ -129,7 +135,7 @@ export const techStackData: TechCategory[] = [
           en: 'Current Stack'
         },
         context: {
-          ru: 'Основной фреймворк для веб-приложений: на нём реализованы Cardinal Panel (full-stack с серверным Nitro и Drizzle ORM) и этот сайт (SSG-архитектура).',
+          ru: 'Основной фреймворк для веб-приложений: на нём реализованы Cardinal Panel (full-stack с Nitro и Drizzle ORM) и этот сайт (SSG-архитектура).',
           en: 'Core web framework: powers both Cardinal Panel (full-stack with Nitro server and Drizzle ORM) and this site (SSG architecture).'
         },
         icon: 'i-simple-icons-nuxtdotjs',
@@ -145,7 +151,7 @@ export const techStackData: TechCategory[] = [
           en: 'Current Stack'
         },
         context: {
-          ru: 'Composition API, строгая типизация в SFC, реактивное состояние интерфейсов и консолей.',
+          ru: 'Composition API, строгая типизация в SFC, реактивное состояние интерфейсов и живых консолей.',
           en: 'Composition API, strict typing across SFCs, and real-time reactive state management for dashboard and console.'
         },
         icon: 'i-simple-icons-vuedotjs',
@@ -177,7 +183,7 @@ export const techStackData: TechCategory[] = [
           en: 'Current Stack'
         },
         context: {
-          ru: 'Стилизация интерфейсов, кастомные утилиты и дизайн-токены.',
+          ru: 'Стилизация интерфейсов, кастомные `@utility`-слои и дизайн-токены.',
           en: 'Interface styling, custom utility layers, and consistent design tokens.'
         },
         icon: 'i-simple-icons-tailwindcss',
@@ -187,12 +193,14 @@ export const techStackData: TechCategory[] = [
   },
   {
     id: 'systems',
+    code: '03',
+    katakana: 'システム',
     title: {
-      ru: 'Инфраструктура и системные технологии',
-      en: 'Systems, Tooling & Infrastructure'
+      ru: 'Системы и инфраструктура',
+      en: 'Systems & Infrastructure'
     },
     description: {
-      ru: 'Контейнерные примитивы Linux, средства контроля версий и среды сборки.',
+      ru: 'Контейнерные примитивы Linux, контроль версий и среды сборки.',
       en: 'Linux containerization primitives, version control systems, and build tooling.'
     },
     items: [
@@ -206,8 +214,8 @@ export const techStackData: TechCategory[] = [
           en: 'In Cardinal Runtime'
         },
         context: {
-          ru: 'Прямая изоляция процессов через unshare (PID/Mount/Net/UTS/IPC), контроль ресурсов через cgroups v2 и оверлейная ФС OverlayFS.',
-          en: 'Direct Linux process isolation via unshare, fine-grained cgroups v2 resource controllers, and OverlayFS layered filesystem.'
+          ru: 'Прямая изоляция процессов через unshare / clone(2) (PID/Mount/Net/UTS/IPC), контроль ресурсов через cgroups v2 и оверлейная ФС OverlayFS.',
+          en: 'Direct Linux process isolation via unshare / clone(2), fine-grained cgroups v2 resource controllers, and OverlayFS layered filesystem.'
         },
         icon: 'i-simple-icons-linux',
         highlight: true
@@ -222,8 +230,8 @@ export const techStackData: TechCategory[] = [
           en: 'Daily Use'
         },
         context: {
-          ru: 'Основная площадка для открытого исходного кода, релизов и управления версиями (Cardinal, Wings, Panel).',
-          en: 'Primary platform for open-source repositories, releases, and versioning across the entire ecosystem.'
+          ru: 'Основная площадка для открытого исходного кода, релизов, GitHub Actions и управления версиями (Cardinal, Wings, Panel, Blueprints).',
+          en: 'Primary platform for open-source repositories, releases, GitHub Actions, and versioning across the entire ecosystem.'
         },
         icon: 'i-simple-icons-github',
         highlight: true
@@ -248,15 +256,33 @@ export const techStackData: TechCategory[] = [
   },
   {
     id: 'ai-tooling',
+    code: '04',
+    katakana: 'エーアイ',
     title: {
-      ru: 'AI-assisted Development Среда',
-      en: 'AI-Assisted Development Workflow'
+      ru: 'AI-assisted Development среда',
+      en: 'AI-Assisted Development'
     },
     description: {
-      ru: 'Фактический набор инструментов, используемый для ускорения разработки и верификации решений.',
-      en: 'Confirmed tooling stack used to accelerate design exploration, synthesis, and code verification.'
+      ru: 'Фактический набор AI-инструментов для ежедневной разработки, анализа и верификации кода.',
+      en: 'Confirmed AI tooling stack used daily for coding, design exploration, analysis, and verification.'
     },
     items: [
+      {
+        id: 'arena-ai',
+        name: 'Arena.ai',
+        category: 'ai-tooling',
+        status: 'current-stack',
+        statusLabel: {
+          ru: 'Ежедневно в работе',
+          en: 'Daily Workflow'
+        },
+        context: {
+          ru: 'Использую для практической разработки, архитектурного анализа, рефакторинга репозиториев, UI/UX-редизайна и быстрой проверки решений.',
+          en: 'Used daily for practical coding, architectural analysis, repository refactoring, UI/UX redesigns, and rapid solution verification.'
+        },
+        icon: 'i-lucide-bot',
+        highlight: true
+      },
       {
         id: 'opencode',
         name: 'OpenCode',
@@ -267,10 +293,10 @@ export const techStackData: TechCategory[] = [
           en: 'Primary Environment'
         },
         context: {
-          ru: 'Основная рабочая среда для AI-ассистивной разработки, рефакторинга и работы с кодовой базой.',
+          ru: 'Основная рабочая среда для AI-ассистивной разработки, рефакторинга и навигации по кодовой базе.',
           en: 'Primary working IDE environment for AI-assisted development, refactoring, and codebase navigation.'
         },
-        icon: 'i-lucide-code-2',
+        icon: 'i-lucide-terminal-square',
         highlight: true
       },
       {
@@ -279,12 +305,12 @@ export const techStackData: TechCategory[] = [
         category: 'ai-tooling',
         status: 'current-stack',
         statusLabel: {
-          ru: 'Основная модель',
-          en: 'Primary AI Model'
+          ru: 'В рабочем пайплайне',
+          en: 'In Pipeline'
         },
         context: {
-          ru: 'Основная используемая модель ИИ: анализ архитектуры, ускорение рутинных операций, генерация вариантов решений и поиск ошибок.',
-          en: 'Primary AI model: architectural analysis, accelerating routine implementation, alternative synthesis, and bug discovery.'
+          ru: 'Анализ архитектуры, ускорение рутинных операций, генерация вариантов решений и поиск ошибок.',
+          en: 'Architectural analysis, accelerating routine implementation, alternative synthesis, and bug discovery.'
         },
         icon: 'i-lucide-sparkle',
         highlight: true

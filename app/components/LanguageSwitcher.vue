@@ -4,20 +4,27 @@ const switchLocalePath = useSwitchLocalePath()
 </script>
 
 <template>
-  <div class="inline-flex items-center rounded-lg border border-white/[0.08] bg-[#12141a] card-sheen p-0.5 text-xs font-mono shadow-sm">
+  <div class="inline-flex items-center border border-[#bee4d8]/15 bg-[#0c1717] p-0.5 text-[11px] font-mono">
     <NuxtLink
       :to="switchLocalePath('ru')"
-      class="px-2 py-1 rounded-md transition-all duration-150"
-      :class="locale === 'ru' ? 'bg-[#181b24] text-white font-semibold border border-white/[0.12] card-sheen shadow-sm' : 'text-zinc-400 hover:text-white border border-transparent'"
+      class="px-2 py-1 transition-colors duration-150"
+      :class="locale === 'ru'
+        ? 'bg-[#34d3aa]/15 text-[#34d3aa] font-semibold'
+        : 'text-[#83a39a] hover:text-[#f0efe2]'"
       aria-label="Переключить на русский язык"
     >
       RU
     </NuxtLink>
-    <span class="text-zinc-600 px-0.5 select-none">/</span>
+    <span
+      class="text-[#bee4d8]/20 px-0.5 select-none"
+      aria-hidden="true"
+    >/</span>
     <NuxtLink
       :to="switchLocalePath('en')"
-      class="px-2 py-1 rounded-md transition-all duration-150"
-      :class="locale === 'en' ? 'bg-[#181b24] text-white font-semibold border border-white/[0.12] card-sheen shadow-sm' : 'text-zinc-400 hover:text-white border border-transparent'"
+      class="px-2 py-1 transition-colors duration-150"
+      :class="locale === 'en'
+        ? 'bg-[#34d3aa]/15 text-[#34d3aa] font-semibold'
+        : 'text-[#83a39a] hover:text-[#f0efe2]'"
       aria-label="Switch to English language"
     >
       EN

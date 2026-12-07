@@ -25,77 +25,91 @@ export const ru = {
     switchLanguage: 'Переключить на английский'
   },
   hero: {
-    badge: 'ANIMESAO // INDEPENDENT DEVELOPER',
-    title: 'Разработка ПО, рантаймы и AI-assisted engineering',
-    description: 'Создаю инструменты для разработчиков, программное обеспечение и инфраструктурные проекты, экспериментируя с современными технологиями и AI-assisted development.',
-    status: 'Создатель Cardinal · Go · TypeScript · Open Source'
+    badge: 'ONLINE // OPEN SOURCE · ARENA.AI',
+    title: 'Открытый код, рантаймы и AI-assisted engineering',
+    description: 'Создаю открытые инструменты для разработчиков, контейнерные системы и веб-приложения в связке с Arena.ai и OpenCode.',
+    status: 'Создатель Cardinal · Go · TypeScript · Open Source',
+    metaSystems: 'Системы',
+    metaWeb: 'Веб-стек',
+    metaAi: 'AI-стек',
+    metaOss: 'Открытый код',
+    operatorLabel: 'ОПЕРАТОР // 01',
+    ecosystemLive: 'Актуальные релизы Cardinal'
   },
   cardinalSection: {
-    eyebrow: 'ФЛАГМАНСКИЙ ПРОЕКТ',
+    eyebrow: 'ФЛАГМАНСКАЯ ЭКОСИСТЕМА',
     title: 'Экосистема Cardinal',
-    subtitle: 'Лёгкий daemonless container runtime на Go и сопутствующие компоненты управления.',
+    subtitle: 'Лёгкий daemonless container runtime на Go, API-демон управления, веб-панель и реестр шаблонов. Кликни по узлу схемы, чтобы переключить терминал.',
     philosophy: 'No daemon. No Docker. Just containers.',
     runtimeTitle: 'Cardinal Runtime',
     runtimeDesc: 'Статический бинарник ~5 МБ. Прямой запуск OCI-контейнеров через Linux namespaces, cgroups v2 и OverlayFS без фонового демона.',
     wingsTitle: 'Cardinal Wings',
-    wingsDesc: 'REST API демон для управления Cardinal по HTTP. Bearer токены, потоковый SSE-вывод и изолированный SFTP.',
+    wingsDesc: 'REST API демон для управления Cardinal по HTTP. Bearer-токены, потоковый SSE-вывод и изолированный SFTP.',
     panelTitle: 'Cardinal Panel',
     panelDesc: 'Веб-панель управления игровыми серверами и контейнерами на базе Nuxt 4, Vue 3, Drizzle ORM и WebSocket-консоли.',
     blueprintsTitle: 'Cardinal Blueprints',
-    blueprintsDesc: 'Официальный реестр 27 готовых шаблонов (базы данных, игровые серверы, веб-сервисы, VPN) для CLI и панели.',
-    viewDetails: 'Подробнее об архитектуре Cardinal'
+    blueprintsDesc: 'Официальный реестр 27 готовых шаблонов (БД, игровые серверы, веб-сервисы, VPN) для CLI и панели.',
+    viewDetails: 'Подробнее о Cardinal'
   },
   focusSection: {
-    eyebrow: 'НАПРАВЛЕНИЯ РАЗРАБОТКИ',
+    eyebrow: 'НАПРАВЛЕНИЯ',
     title: 'Чем я занимаюсь',
-    subtitle: 'Ключевые области интересов, практической разработки и прикладных инженерных задач.'
+    subtitle: 'Ключевые инженерные задачи: от системных примитивов Linux до open-source панелей и AI-автоматизации.'
   },
   stackSection: {
-    eyebrow: 'ТЕХНОЛОГИЧЕСКИЙ ПРОФИЛЬ',
+    eyebrow: 'ТЕХНОЛОГИЧЕСКАЯ МАТРИЦА',
     title: 'Используемый стек',
-    subtitle: 'Честная структурированная карта технологий: от низкоуровневых систем до веб-интерфейсов.',
-    viewFullStack: 'Перейти к подробному каталогу стека'
+    subtitle: 'Четыре слоя инструментов, на которых построены проекты и ежедневная разработка.',
+    viewFullStack: 'Открыть полный каталог стека'
+  },
+  notesSection: {
+    eyebrow: 'ТЕХНИЧЕСКИЙ ЖУРНАЛ',
+    title: 'Последние заметки',
+    subtitle: 'Разборы реальной архитектуры Cardinal, Wings, Panel и низкоуровневых механизмов Linux.',
+    viewAll: 'Все заметки'
   },
   workflowSection: {
-    eyebrow: 'МЕТОДОЛОГИЯ',
-    title: 'Инженерный подход и AI-разработка',
-    subtitle: 'Как я проектирую системы и использую современные языковые модели.'
+    eyebrow: 'МЕТОДОЛОГИЯ & AI',
+    title: 'Принципы и AI-разработка',
+    subtitle: 'Как я совмещаю open-source подход, строгую архитектуру и работу с Arena.ai и OpenCode.'
   },
   contactSection: {
-    eyebrow: 'СВЯЗЬ И КОД',
-    title: 'Публичные ресурсы',
-    subtitle: 'Подтверждённые адреса репозиториев и профиля на GitHub. Неподтверждённые контакты не отображаются.',
+    eyebrow: 'СВЯЗЬ И ОТКРЫТЫЙ КОД',
+    title: 'Публичные каналы',
+    subtitle: 'Только подтверждённые профили и репозитории. Весь ключевой код открыт на GitHub.',
     notice: 'Все проекты распространяются под открытыми лицензиями на GitHub.'
   },
   notes: {
     title: 'Заметки и публикации',
     subtitle: 'Технические статьи о Cardinal, системном программировании на Go и AI-assisted разработке.',
     emptyTitle: 'Раздел находится в подготовке',
-    emptyDesc: 'Здесь будут публиковаться реальные технические заметки о разработке Cardinal, архитектуре контейнерных систем и опыте работы с OpenCode. Вымышленные статьи исключены.'
+    emptyDesc: 'Здесь публикуются реальные технические заметки о разработке Cardinal, архитектуре контейнерных систем и опыте AI-разработки.'
   },
   projectDetail: {
     overview: 'Обзор проекта',
     architecture: 'Архитектура и взаимодействие',
     capabilities: 'Возможности и статус функций',
-    quickStart: 'Пример использования',
+    quickStart: 'Быстрый старт',
     metaLicense: 'Лицензия',
     metaLanguage: 'Основной язык',
     metaRole: 'Роль в экосистеме',
     metaStatus: 'Текущий статус',
     visitWebsite: 'Официальный сайт',
-    viewRepo: 'Исходный код на GitHub'
+    viewRepo: 'Код на GitHub'
   },
   aboutPage: {
-    eyebrow: 'О РАЗРАБОТЧИКЕ',
+    eyebrow: 'ДОСЬЕ РАЗРАБОТЧИКА',
     title: 'animesao',
-    subtitle: 'Независимый разработчик программного обеспечения, создатель экосистемы Cardinal.',
+    subtitle: 'Независимый open-source разработчик, автор экосистемы Cardinal и любитель аниме.',
     manifestoTitle: 'Принципы работы',
-    environmentTitle: 'Среда и инструментарий',
-    workflowDesc: 'Основной рабочий процесс построен вокруг редактора OpenCode, модели Gemini 3.8 Flash и системы контроля версий Git. ИИ применяется для ускорения анализа, синтеза вариантов и локализации багов при строгом сохранении архитектурного контроля со стороны разработчика.'
+    environmentTitle: 'AI-среда и инструментарий',
+    workflowDesc: 'Мой ежедневный рабочий процесс строится вокруг Arena.ai, редактора OpenCode, модели Gemini 3.8 Flash и Git/GitHub. AI-инструменты ускоряют анализ, прототипирование, рефакторинг и поиск багов, а финальный архитектурный контроль и проверка кода всегда остаются за мной.',
+    beyondTitle: 'Дополнительный опыт и интересы',
+    beyondSubtitle: 'Направления за пределами основного ядра и визуальные ориентиры.'
   },
   footer: {
-    rights: 'animesao. Все права сохранены.',
-    builtWith: 'Сайт построен на Nuxt 4, Vue 3 и Tailwind CSS 4. Статическая генерация.',
+    rights: 'animesao. Открытый исходный код.',
+    builtWith: 'Nuxt 4 · Vue 3 · Tailwind CSS 4 · Nitro SSG',
     sourceCode: 'Открытый код на GitHub'
   },
   notFound: {

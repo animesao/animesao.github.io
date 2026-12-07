@@ -12,7 +12,7 @@ let hasFetched = false
 
 export function useProjectVersions() {
   function getVersion(slug: string): string {
-    return versions.value[slug] || 'latest'
+    return versions.value[slug] || ''
   }
 
   onMounted(async () => {
