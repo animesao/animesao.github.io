@@ -13,9 +13,9 @@ const props = withDefaults(
 )
 
 const logoSources = [
+  '/custom/logo.svg',
   '/custom/logo.png',
-  '/custom/logo.jpg',
-  '/custom/logo.svg'
+  '/custom/logo.jpg'
 ]
 
 const currentSrcIndex = ref(0)
@@ -37,73 +37,71 @@ const sizeClasses = computed(() => {
   switch (props.size) {
     case 'sm':
       return {
-        box: 'w-8 h-8 rounded-lg',
-        text: 'text-sm',
+        box: 'w-8 h-8',
+        text: 'text-xs',
         tag: 'text-[9px]',
-        dot: 'w-2 h-2',
         fallback: 'text-xs'
       }
     case 'lg':
       return {
-        box: 'w-12 h-12 sm:w-14 sm:h-14 rounded-2xl',
-        text: 'text-lg sm:text-xl',
-        tag: 'text-xs',
-        dot: 'w-3 h-3',
-        fallback: 'text-base sm:text-lg'
+        box: 'w-11 h-11',
+        text: 'text-base',
+        tag: 'text-[10px]',
+        fallback: 'text-base'
       }
     case 'md':
     default:
       return {
-        box: 'w-10 h-10 sm:w-12 sm:h-12 rounded-xl',
-        text: 'text-base sm:text-lg',
-        tag: 'text-[11px]',
-        dot: 'w-2.5 h-2.5',
-        fallback: 'text-sm sm:text-base'
+        box: 'w-9 h-9',
+        text: 'text-sm',
+        tag: 'text-[10px]',
+        fallback: 'text-sm'
       }
   }
 })
 </script>
 
 <template>
-  <div class="inline-flex items-center gap-3 font-mono select-none group shrink-0">
+  <div class="inline-flex items-center gap-3 select-none group shrink-0">
     <div
-      class="relative flex items-center justify-center border border-white/[0.14] bg-[#14161f] card-sheen transition-all duration-200 group-hover:border-amber-500/60 group-hover:bg-[#1b1e2a] group-hover:shadow-lg group-hover:shadow-amber-500/15 overflow-hidden shadow-sm shrink-0"
+      class="relative flex items-center justify-center rounded-sm overflow-hidden transition-transform duration-200 group-hover:scale-105 shrink-0"
       :class="sizeClasses.box"
     >
       <img
         v-if="hasValidLogo"
         :src="currentSrc"
-        alt="animesao Logo"
-        class="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105"
+        alt="animesao logo"
+        class="w-full h-full object-contain"
         @error="onLogoError"
       >
-      <span
+      <div
         v-else
-        class="font-bold text-amber-400 font-mono transition-transform group-hover:scale-110"
+        class="w-full h-full border border-[#34d3aa]/40 bg-[#0c1717] flex items-center justify-center font-display font-bold text-[#34d3aa] cut-corner-sm"
         :class="sizeClasses.fallback"
       >
         A
-      </span>
-      <span
-        class="absolute -bottom-0.5 -right-0.5 rounded-full bg-emerald-400 ring-2 ring-[#10121a]"
-        :class="sizeClasses.dot"
-      />
+      </div>
     </div>
+
     <div
       v-if="showText"
-      class="flex items-baseline gap-2"
+      class="flex items-center gap-2.5"
     >
       <span
-        class="font-bold tracking-wider text-white group-hover:text-amber-200 transition-colors"
+        class="font-display font-bold tracking-[0.08em] text-[#f0efe2] group-hover:text-[#34d3aa] transition-colors"
         :class="sizeClasses.text"
       >
         ANIMESAO
       </span>
       <span
-        class="text-zinc-500 tracking-widest hidden sm:inline-block font-mono"
+        class="hidden sm:inline-block h-3.5 w-px bg-[#bee4d8]/20"
+        aria-hidden="true"
+      />
+      <span
+        class="hidden sm:inline-block font-mono tracking-[0.18em] text-[#83a39a] uppercase"
         :class="sizeClasses.tag"
       >
-        // DEV
+        DEV // OSS
       </span>
     </div>
   </div>

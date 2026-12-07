@@ -1,13 +1,51 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
+import { useProjectVersions } from '~/composables/useProjectVersions'
+
+export type TerminalTabId = 'runtime' | 'wings' | 'panel' | 'blueprints'
+
+const props = withDefaults(
+  defineProps<{
+    modelValue?: TerminalTabId
+    embedded?: boolean
+  }>(),
+  {
+    modelValue: undefined,
+    embedded: false
+  }
+)
+
+const emit = defineEmits<{
+  'update:modelValue': [value: TerminalTabId]
+}>()
 
 const { locale } = useI18n()
+const { getVersion } = useProjectVersions()
 
-type TerminalTabId = 'runtime' | 'wings' | 'panel'
+const internalTab = ref<TerminalTabId>(props.modelValue ?? 'runtime')
+const copied = ref(false)
+
+watch(
+  () => props.modelValue,
+  (val) => {
+    if (val) {
+      internalTab.value = val
+    }
+  }
+)
+
+const activeTab = computed<TerminalTabId>({
+  get: () => props.modelValue ?? internalTab.value,
+  set: (val) => {
+    internalTab.value = val
+    emit('update:modelValue', val)
+  }
+})
 
 interface TerminalTab {
   id: TerminalTabId
   label: string
+  shortLabel: string
   badge: string
   command: string
   description: {
@@ -20,74 +58,98 @@ interface TerminalTab {
   }>
 }
 
-const activeTab = ref<TerminalTabId>('runtime')
-const copied = ref(false)
+const tabs = computed<TerminalTab[]>(() => {
+  const cardinalVer = getVersion('cardinal') || 'v2.4.13'
+  const wingsVer = getVersion('cardinal-wings') || 'v0.5.20'
+  const panelVer = getVersion('cardinal-panel') || 'v0.6.7'
 
-const tabs: TerminalTab[] = [
-  {
-    id: 'runtime',
-    label: 'Cardinal Runtime',
-    badge: 'Go / Linux Primitives',
-    command: 'cardinal run --rm -p 8080:80 alpine:latest sh',
-    description: {
-      ru: 'Автономный запуск OCI-контейнера через прямые системные вызовы namespaces и cgroups v2 без Docker-демона',
-      en: 'Daemonless OCI container execution via direct namespaces and cgroups v2 primitives'
+  return [
+    {
+      id: 'runtime',
+      label: 'Cardinal Runtime',
+      shortLabel: 'Runtime',
+      badge: `Go · ${cardinalVer}`,
+      command: 'cardinal run -d -n web -p 8081:80 nginx:alpine',
+      description: {
+        ru: 'Прямой запуск OCI-контейнера через Linux namespaces и cgroups v2 без фонового демона',
+        en: 'Daemonless OCI container execution via Linux namespaces and cgroups v2 primitives'
+      },
+      lines: [
+        { type: 'cmd', text: 'cardinal run -d -n web -p 8081:80 nginx:alpine' },
+        { type: 'info', text: `[+] cardinal ${cardinalVer} (static binary · daemonless mode)` },
+        { type: 'info', text: '[+] cgroups v2 controllers ready: cpu, memory, pids, io' },
+        { type: 'info', text: '[+] isolated namespaces: PID, NET, IPC, UTS, MNT' },
+        { type: 'success', text: '[+] OverlayFS mounted -> /var/lib/cardinal/containers/web/rootfs' },
+        { type: 'success', text: '[+] bridge cardinal0 (172.20.0.1/16) -> 172.20.0.4:80 [host :8081]' },
+        { type: 'detail', text: '$ cardinal stats web  ->  cpu: 0.4%  |  mem: 14.2 MiB  |  pids: 3' },
+        { type: 'prompt', text: 'animesao@node:~$ ' }
+      ]
     },
-    lines: [
-      { type: 'cmd', text: '$ cardinal run --rm -p 8080:80 alpine:latest sh' },
-      { type: 'info', text: '[+] Initializing cgroups v2: cpu, memory, pids controllers' },
-      { type: 'info', text: '[+] Isolating Linux namespaces: PID, NET, IPC, UTS, MNT' },
-      { type: 'info', text: '[+] Mounting OverlayFS layer at /var/lib/cardinal/containers/a7e3d1/rootfs' },
-      { type: 'success', text: '[+] Bridge interface cardinal0 (172.20.0.1/16) -> IP 172.20.0.4' },
-      { type: 'success', text: '[+] Forking isolated process [PID 4192: /bin/sh]' },
-      { type: 'detail', text: '[cardinal-a7e3d1 /]# uname -a' },
-      { type: 'detail', text: 'Linux cardinal-node 6.8.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC' },
-      { type: 'prompt', text: '[cardinal-a7e3d1 /]# ' }
-    ]
-  },
-  {
-    id: 'wings',
-    label: 'Cardinal Wings',
-    badge: 'Go REST & SSE Daemon',
-    command: 'cardinal-wings --config /etc/cardinal/wings.yaml',
-    description: {
-      ru: 'Демон управления: прием команд от Cardinal Panel по REST API, стриминг логов по SSE и SFTP-сервер',
-      en: 'Control daemon: handling Cardinal Panel REST requests, log streaming via SSE, and embedded SFTP'
+    {
+      id: 'wings',
+      label: 'Cardinal Wings',
+      shortLabel: 'Wings',
+      badge: `REST / SSE · ${wingsVer}`,
+      command: 'cardinal-wings --config /etc/cardinal-wings/config.toml',
+      description: {
+        ru: 'Нодовый демон на Go: REST API, потоковые логи по SSE, RBAC-аудит и изолированный SFTP',
+        en: 'Go node daemon: REST API, real-time SSE log streaming, RBAC audit log, and isolated SFTP'
+      },
+      lines: [
+        { type: 'cmd', text: 'cardinal-wings --config /etc/cardinal-wings/config.toml' },
+        { type: 'info', text: `[INFO] Cardinal Wings ${wingsVer} initializing node agent...` },
+        { type: 'info', text: '[INFO] Connected to local cardinal serve loopback interface' },
+        { type: 'success', text: '[INFO] HTTP REST API active on 0.0.0.0:8080 (SSE stream enabled)' },
+        { type: 'success', text: '[INFO] Embedded per-container SFTP active on 0.0.0.0:2022' },
+        { type: 'detail', text: '[AUDIT] Bearer RBAC verified (role=admin) -> GET /v1/system/info 200' },
+        { type: 'prompt', text: '[SSE] streaming metrics srv-9f2a4c [cpu: 1.2%, mem: 42 MiB] ' }
+      ]
     },
-    lines: [
-      { type: 'cmd', text: '$ cardinal-wings --config /etc/cardinal/wings.yaml' },
-      { type: 'info', text: '2026/10/29 10:24:00 [INFO] Cardinal Wings v0.5.20 daemon starting...' },
-      { type: 'info', text: '2026/10/29 10:24:00 [INFO] Connected to cardinal runtime engine via unix socket' },
-      { type: 'success', text: '2026/10/29 10:24:00 [INFO] HTTP REST API listener active on 0.0.0.0:8080 (SSE enabled)' },
-      { type: 'success', text: '2026/10/29 10:24:00 [INFO] Secure SFTP subsystem listening on 0.0.0.0:2022' },
-      { type: 'detail', text: '2026/10/29 10:24:02 [CLIENT] Panel heartbeat authorized (Bearer token authenticated)' },
-      { type: 'prompt', text: '2026/10/29 10:24:05 [SSE] Streaming metrics container:a7e3d1 [cpu: 1.2%, mem: 42MB] ' }
-    ]
-  },
-  {
-    id: 'panel',
-    label: 'Cardinal Panel',
-    badge: 'Nuxt 4 + Drizzle ORM',
-    command: 'pnpm run dev',
-    description: {
-      ru: 'Панель управления серверами: Nuxt 4 + Vue 3, Drizzle ORM, WebSocket-терминал и Monaco Editor',
-      en: 'Management dashboard: Nuxt 4 + Vue 3, Drizzle ORM, interactive WebSocket terminal, and Monaco Editor'
+    {
+      id: 'panel',
+      label: 'Cardinal Panel',
+      shortLabel: 'Panel',
+      badge: `Nuxt 4 · ${panelVer}`,
+      command: 'curl -fsSL https://raw.githubusercontent.com/animesao/cardinal-panel/main/install.sh | sudo bash',
+      description: {
+        ru: 'Веб-панель управления на Nuxt 4, Drizzle ORM (SQLite/MySQL), WebSocket-консоли и Monaco Editor',
+        en: 'Web control panel built on Nuxt 4, Drizzle ORM (SQLite/MySQL), WebSocket console, and Monaco Editor'
+      },
+      lines: [
+        { type: 'cmd', text: 'pnpm run dev' },
+        { type: 'info', text: `Cardinal Panel ${panelVer} · Nuxt 4 + Nitro` },
+        { type: 'success', text: 'Drizzle ORM: schema synced (SQLite / MySQL adapter ready)' },
+        { type: 'success', text: 'WebSocket console gateway listening on /ws/terminal' },
+        { type: 'info', text: 'Monaco Editor & Wings REST client connected (:8080)' },
+        { type: 'detail', text: 'Deterministic server target: srv-9f2a4c [node: eu-central-01]' },
+        { type: 'prompt', text: 'Listening on http://0.0.0.0:3000/ ' }
+      ]
     },
-    lines: [
-      { type: 'cmd', text: '$ pnpm run dev' },
-      { type: 'info', text: 'Nuxt 4.6.3 with Nitro 2.11.0' },
-      { type: 'success', text: '✔ Drizzle ORM: Schema verified & SQLite / MySQL database pool connected' },
-      { type: 'success', text: '✔ WebSocket Terminal gateway ready at /ws/terminal' },
-      { type: 'info', text: '✔ Monaco Editor LSP ready for runtime config schemas' },
-      { type: 'detail', text: '➜ Local:    http://localhost:3000/' },
-      { type: 'detail', text: '➜ Network:  http://192.168.1.50:3000/' },
-      { type: 'prompt', text: '➜ Ready in 1240ms.' }
-    ]
-  }
-]
+    {
+      id: 'blueprints',
+      label: 'Blueprints',
+      shortLabel: 'Blueprints',
+      badge: 'JSON · 27 templates',
+      command: 'cardinal blueprint install postgres-16 --name db -y',
+      description: {
+        ru: 'Официальный реестр 27 декларативных шаблонов: БД, игровые серверы, веб-сервисы и мониторинг',
+        en: 'Official registry of 27 declarative templates: databases, game servers, web apps, and monitoring'
+      },
+      lines: [
+        { type: 'cmd', text: 'cardinal blueprint install postgres-16 --name db -y' },
+        { type: 'info', text: '[+] Fetching manifest from cardinal-organization/cardinal-blueprints' },
+        { type: 'info', text: '[+] Blueprint: postgres-16 (category: databases · license: MIT)' },
+        { type: 'success', text: '[+] Port collision check passed -> 5432:5432 available' },
+        { type: 'success', text: '[+] Volume mounted -> /var/lib/cardinal/volumes/db:/var/lib/postgresql/data' },
+        { type: 'detail', text: 'Available categories: Databases (7) · Games (7) · Web (6) · Net/Ops (7)' },
+        { type: 'prompt', text: 'animesao@node:~$ ' }
+      ]
+    }
+  ]
+})
 
 const currentTab = computed<TerminalTab>(() => {
-  return tabs.find(t => t.id === activeTab.value) ?? (tabs[0] as TerminalTab)
+  return tabs.value.find(t => t.id === activeTab.value) ?? (tabs.value[0] as TerminalTab)
 })
 
 async function copyCommand() {
@@ -104,106 +166,118 @@ async function copyCommand() {
 </script>
 
 <template>
-  <div class="rounded-2xl border border-white/[0.08] bg-[#10121a] card-sheen shadow-2xl shadow-black/60 overflow-hidden font-mono text-xs">
-    <!-- Window Top Bar -->
-    <div class="px-4 py-3 bg-[#161823] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
-      <!-- Window Controls (Red, Yellow, Green) -->
-      <div class="flex items-center gap-2">
-        <span class="w-3 h-3 rounded-full bg-[#ef4444]/80 inline-block border border-black/30" />
-        <span class="w-3 h-3 rounded-full bg-[#f59e0b]/80 inline-block border border-black/30" />
-        <span class="w-3 h-3 rounded-full bg-[#10b981]/80 inline-block border border-black/30" />
-        <span class="ml-2 text-[11px] text-zinc-400 font-sans font-medium hidden sm:inline">
-          terminal@cardinal-ecosystem
+  <div
+    class="bg-[#050a0a] overflow-hidden font-mono text-xs"
+    :class="embedded ? 'border-t border-[#bee4d8]/12' : 'border border-[#bee4d8]/15 hud-corners'"
+  >
+    <!-- Top Control Bar -->
+    <div class="px-4 py-2.5 bg-[#0a1515] border-b border-[#bee4d8]/10 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <TacticalCross
+          tone="mint"
+          :size="11"
+        />
+        <span class="text-[11px] text-[#c1d3cb] tracking-wider uppercase">
+          tty // cardinal
         </span>
       </div>
 
-      <!-- Tab Switcher -->
-      <div class="flex items-center bg-[#0a0b0f] p-1 rounded-xl border border-white/[0.08]">
+      <!-- Responsive Scrollable Tab Switcher -->
+      <div
+        class="flex items-center gap-1 overflow-x-auto max-w-full"
+        role="tablist"
+        aria-label="Cardinal terminal examples"
+      >
         <button
           v-for="tab in tabs"
           :key="tab.id"
           type="button"
-          class="px-3 py-1 rounded-lg text-[11px] transition-all duration-200 font-mono cursor-pointer interactive-tap"
+          role="tab"
+          :aria-selected="activeTab === tab.id"
+          class="px-2.5 py-1 text-[11px] whitespace-nowrap transition-colors duration-150 cursor-pointer border interactive-tap"
           :class="activeTab === tab.id
-            ? 'bg-[#1b1e2a] text-amber-300 font-semibold card-sheen shadow-sm border border-amber-500/40 shadow-amber-500/10'
-            : 'text-zinc-400 hover:text-zinc-200 border border-transparent'"
+            ? 'bg-[#34d3aa]/14 text-[#34d3aa] border-[#34d3aa]/45 font-semibold'
+            : 'bg-transparent text-[#83a39a] border-transparent hover:text-[#f0efe2] hover:bg-[#112121]'"
           @click="activeTab = tab.id"
         >
-          {{ tab.label }}
+          <span class="hidden sm:inline">{{ tab.label }}</span>
+          <span class="sm:hidden">{{ tab.shortLabel }}</span>
         </button>
       </div>
 
-      <!-- Copy Action -->
+      <!-- Copy Command Button -->
       <button
         type="button"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1b1e2a] hover:bg-[#222635] text-zinc-300 hover:text-white border border-white/[0.1] hover:border-amber-500/40 transition-all duration-200 card-sheen cursor-pointer interactive-tap"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#0c1717] hover:bg-[#112121] text-[#c1d3cb] hover:text-[#f0efe2] border border-[#bee4d8]/15 hover:border-[#34d3aa]/45 transition-colors cursor-pointer interactive-tap shrink-0"
         :aria-label="locale === 'ru' ? 'Скопировать команду' : 'Copy command'"
         @click="copyCommand"
       >
         <UIcon
           :name="copied ? 'i-lucide-check' : 'i-lucide-copy'"
-          class="w-3.5 h-3.5 transition-transform duration-200"
-          :class="copied ? 'text-emerald-400 scale-125' : 'text-amber-400'"
+          class="w-3.5 h-3.5"
+          :class="copied ? 'text-[#34d3aa]' : 'text-[#83a39a]'"
         />
         <span class="text-[11px]">
           {{ copied
-            ? (locale === 'ru' ? 'Скопировано!' : 'Copied!')
+            ? (locale === 'ru' ? 'Скопировано' : 'Copied')
             : (locale === 'ru' ? 'Команда' : 'Copy')
           }}
         </span>
       </button>
     </div>
 
-    <!-- Sub-bar: Tab info description -->
-    <div class="px-4 py-2 bg-[#131520] border-b border-white/[0.05] flex items-center justify-between gap-3 text-[11px] text-zinc-400 font-sans">
-      <div class="flex items-center gap-2 truncate">
-        <span class="px-2 py-0.5 rounded-md bg-[#1b1e2a] text-amber-400 font-mono text-[10px] border border-amber-500/25 card-sheen">
+    <!-- Context Description Sub-bar -->
+    <div class="px-4 py-2 bg-[#081111] border-b border-[#bee4d8]/8 flex items-center justify-between gap-3 text-[11px]">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="px-2 py-0.5 bg-[#ebe9d3]/10 text-[#ebe9d3] border border-[#ebe9d3]/20 text-[10px] shrink-0">
           {{ currentTab.badge }}
         </span>
-        <span class="truncate text-zinc-300">{{ currentTab.description[locale as 'ru' | 'en'] }}</span>
+        <span class="truncate text-[#83a39a] font-sans text-xs">
+          {{ currentTab.description[locale as 'ru' | 'en'] }}
+        </span>
       </div>
-      <span class="text-zinc-500 font-mono text-[10px] hidden md:inline">
-        bash 5.2 · UTF-8
+      <span class="text-[#83a39a]/70 text-[10px] hidden lg:inline shrink-0 tracking-wider">
+        LINUX · UTF-8
       </span>
     </div>
 
-    <!-- Terminal Output Area -->
-    <div class="p-4 sm:p-6 space-y-2.5 overflow-x-auto text-[11px] sm:text-xs leading-relaxed bg-[#0a0b0f]">
+    <!-- Output Area with ultra-subtle scanlines -->
+    <div class="relative p-4 sm:p-6 overflow-x-auto bg-[#050a0a]">
       <div
-        v-for="(line, idx) in currentTab.lines"
-        :key="idx"
-        class="flex items-start gap-2 whitespace-pre-wrap"
-      >
-        <!-- Command Line -->
-        <template v-if="line.type === 'cmd'">
-          <span class="text-amber-400 font-bold select-none">➜</span>
-          <span class="text-white font-semibold">{{ line.text }}</span>
-        </template>
+        class="absolute inset-0 bg-scanlines opacity-20 pointer-events-none"
+        aria-hidden="true"
+      />
+      <div class="relative space-y-2 text-[11px] sm:text-xs leading-relaxed">
+        <div
+          v-for="(line, idx) in currentTab.lines"
+          :key="`${currentTab.id}-${idx}`"
+          class="flex items-start gap-2.5 whitespace-pre-wrap"
+        >
+          <template v-if="line.type === 'cmd'">
+            <span class="text-[#34d3aa] font-bold select-none shrink-0">$</span>
+            <span class="text-[#f0efe2] font-semibold">{{ line.text }}</span>
+          </template>
 
-        <!-- Informational Log Line -->
-        <template v-else-if="line.type === 'info'">
-          <span class="text-amber-300 select-none">ℹ</span>
-          <span class="text-zinc-300">{{ line.text }}</span>
-        </template>
+          <template v-else-if="line.type === 'info'">
+            <span class="text-[#ebe9d3]/65 select-none shrink-0">›</span>
+            <span class="text-[#c1d3cb]">{{ line.text }}</span>
+          </template>
 
-        <!-- Success Log Line -->
-        <template v-else-if="line.type === 'success'">
-          <span class="text-emerald-400 select-none">✔</span>
-          <span class="text-emerald-300">{{ line.text }}</span>
-        </template>
+          <template v-else-if="line.type === 'success'">
+            <span class="text-[#34d3aa] select-none shrink-0">✓</span>
+            <span class="text-[#7be6c9]">{{ line.text }}</span>
+          </template>
 
-        <!-- Detail / Standard Output -->
-        <template v-else-if="line.type === 'detail'">
-          <span class="text-zinc-500 select-none">·</span>
-          <span class="text-zinc-400">{{ line.text }}</span>
-        </template>
+          <template v-else-if="line.type === 'detail'">
+            <span class="text-[#83a39a]/70 select-none shrink-0">·</span>
+            <span class="text-[#83a39a]">{{ line.text }}</span>
+          </template>
 
-        <!-- Prompt with blinking cursor -->
-        <template v-else-if="line.type === 'prompt'">
-          <span class="text-amber-400 select-none">#</span>
-          <span class="text-zinc-200">{{ line.text }}</span>
-          <span class="inline-block w-2 h-4 bg-amber-400 cursor-blink -mb-0.5 ml-0.5" />
-        </template>
+          <template v-else-if="line.type === 'prompt'">
+            <span class="text-[#e05a47] select-none shrink-0">&gt;</span>
+            <span class="text-[#c1d3cb]">{{ line.text }}<span class="inline-block w-2 h-3.5 bg-[#34d3aa] cursor-blink align-middle ml-0.5" /></span>
+          </template>
+        </div>
       </div>
     </div>
   </div>

@@ -39,6 +39,11 @@ export interface NoteItem {
     en: string
   }
   tags: string[]
+  relatedProjectSlug: string
+  relatedProjectLabel: {
+    ru: string
+    en: string
+  }
   takeaways: {
     ru: string[]
     en: string[]
@@ -68,6 +73,11 @@ export const notesData: NoteItem[] = [
       en: '7 min read'
     },
     tags: ['Cardinal', 'Go', 'Nuxt 4', 'WebSockets', 'SSE', 'SFTP', 'cgroups v2'],
+    relatedProjectSlug: 'cardinal-panel',
+    relatedProjectLabel: {
+      ru: 'Смотреть Cardinal Panel',
+      en: 'Explore Cardinal Panel'
+    },
     takeaways: {
       ru: [
         'Панель не имеет прямого доступа к сокету хоста: взаимодействие с узлами происходит строго по защищённому REST API Wings.',
@@ -204,6 +214,11 @@ sftp -P 2022 admin.srv-7f8a9b2c@node1.example.com
       en: '5 min read'
     },
     tags: ['Linux', 'Go', 'Containers', 'Namespaces', 'OverlayFS', 'cgroups v2'],
+    relatedProjectSlug: 'cardinal',
+    relatedProjectLabel: {
+      ru: 'Смотреть Cardinal Runtime',
+      en: 'Explore Cardinal Runtime'
+    },
     takeaways: {
       ru: [
         'Традиционные рантаймы тратят память хоста на непрерывно работающие root-демоны (dockerd / containerd).',
@@ -212,7 +227,7 @@ sftp -P 2022 admin.srv-7f8a9b2c@node1.example.com
         'Динамическое добавление портов (`cardinal port add/rm`) работает через манипуляцию iptables/nftables без перезапуска контейнера.'
       ],
       en: [
-        'Traditional runtimes consume host memory on persistent root daemon daemons (dockerd / containerd).',
+        'Traditional runtimes consume host memory on persistent root daemons (dockerd / containerd).',
         'Cardinal configures namespaces, mounts OverlayFS, binds cgroups v2 controllers, and cleanly exits.',
         'Containers continue execution under the supervision of the Linux kernel directly.',
         'Dynamic port assignment (`cardinal port add/rm`) modifies nftables/iptables without container restarts.'

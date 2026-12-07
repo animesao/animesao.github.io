@@ -112,7 +112,7 @@ you know you can do these things.`
 const licensesCatalog: Record<string, LicenseInfo> = {
   'website': {
     key: 'website',
-    tabLabel: 'animesao.work.gd',
+    tabLabel: 'Website',
     name: 'MIT License',
     project: {
       ru: 'Сайт animesao.work.gd',
@@ -122,8 +122,8 @@ const licensesCatalog: Record<string, LicenseInfo> = {
     badge: 'Permissive',
     repoUrl: 'https://github.com/animesao/animesao.github.io/blob/main/LICENSE',
     summary: {
-      ru: 'Исходный код сайта animesao.work.gd (Nuxt 4, Vue 3, Tailwind CSS 4), архитектурные схемы и инженерные заметки полностью открыты под лицензией MIT. Разрешено коммерческое и частное использование, модификация и адаптация при сохранении уведомления об авторстве.',
-      en: 'The source code of the animesao.work.gd website (Nuxt 4, Vue 3, Tailwind CSS 4), architecture schematics, and engineering notes are open-source under the MIT License. Commercial and private use, modification, and reproduction are permitted with copyright attribution.'
+      ru: 'Исходный код сайта animesao.work.gd (Nuxt 4, Vue 3, Tailwind CSS 4), архитектурные схемы и инженерные заметки открыты под лицензией MIT. Разрешено коммерческое и частное использование, модификация и распространение с сохранением уведомления об авторстве.',
+      en: 'The source code of animesao.work.gd (Nuxt 4, Vue 3, Tailwind CSS 4), architecture schematics, and engineering notes are open-source under the MIT License. Commercial and private use, modification, and reproduction are permitted with copyright attribution.'
     },
     permissions: [
       { ru: 'Коммерческое использование', en: 'Commercial use' },
@@ -136,7 +136,7 @@ const licensesCatalog: Record<string, LicenseInfo> = {
       { ru: 'Отсутствие гарантий', en: 'No warranty' }
     ],
     conditions: [
-      { ru: 'Сохранение уведомления об авторских правах (c) 2026 animesao', en: 'Copyright and license notice (c) 2026 animesao' }
+      { ru: 'Уведомление об авторских правах (c) 2026 animesao', en: 'Copyright and license notice (c) 2026 animesao' }
     ],
     text: mitLicenseText
   },
@@ -149,7 +149,7 @@ const licensesCatalog: Record<string, LicenseInfo> = {
       en: 'Cardinal Runtime'
     },
     spdx: 'Apache-2.0',
-    badge: 'Permissive + Patent Grant',
+    badge: 'Permissive + Patent',
     repoUrl: 'https://github.com/animesao/cardinal',
     summary: {
       ru: 'Ядро легковесного контейнерного рантайма Cardinal на Go. Лицензия Apache 2.0 предоставляет явные патентные права от контрибьюторов и разрешает встраивание рантайма в любые инфраструктурные платформы.',
@@ -159,7 +159,7 @@ const licensesCatalog: Record<string, LicenseInfo> = {
       { ru: 'Коммерческое использование', en: 'Commercial use' },
       { ru: 'Модификация кода', en: 'Modification' },
       { ru: 'Распространение', en: 'Distribution' },
-      { ru: 'Патентные права от участников', en: 'Patent rights grant' }
+      { ru: 'Патентные права', en: 'Patent rights grant' }
     ],
     limitations: [
       { ru: 'Использование торговых марок', en: 'Trademark use' },
@@ -168,7 +168,7 @@ const licensesCatalog: Record<string, LicenseInfo> = {
     ],
     conditions: [
       { ru: 'Уведомление об авторских правах', en: 'License and copyright notice' },
-      { ru: 'Указание внесенных изменений', en: 'State changes notice' }
+      { ru: 'Указание внесённых изменений', en: 'State changes notice' }
     ],
     text: apacheLicenseText
   },
@@ -198,8 +198,8 @@ const licensesCatalog: Record<string, LicenseInfo> = {
       { ru: 'Отсутствие гарантий', en: 'No warranty' }
     ],
     conditions: [
-      { ru: 'Раскрытие исходного кода при сетевом использовании', en: 'Network use requires source disclosure' },
-      { ru: 'Сохранение той же лицензии (Copyleft)', en: 'Same license inheritance' }
+      { ru: 'Раскрытие кода при сетевом доступе', en: 'Network use requires source disclosure' },
+      { ru: 'Сохранение той же лицензии', en: 'Same license inheritance' }
     ],
     text: agplLicenseText
   },
@@ -212,7 +212,7 @@ const licensesCatalog: Record<string, LicenseInfo> = {
       en: 'Cardinal Panel'
     },
     spdx: 'Apache-2.0',
-    badge: 'Permissive + Patent Grant',
+    badge: 'Permissive + Patent',
     repoUrl: 'https://github.com/animesao/cardinal-panel',
     summary: {
       ru: 'Полнофункциональная панель управления серверами на Nuxt 4, Vue 3, Drizzle ORM, WebSocket-терминалом и Monaco Editor под открытой лицензией Apache 2.0.',
@@ -231,7 +231,7 @@ const licensesCatalog: Record<string, LicenseInfo> = {
     ],
     conditions: [
       { ru: 'Уведомление об авторских правах', en: 'License and copyright notice' },
-      { ru: 'Указание внесенных изменений', en: 'State changes notice' }
+      { ru: 'Указание внесённых изменений', en: 'State changes notice' }
     ],
     text: apacheLicenseText
   },
@@ -248,7 +248,7 @@ const licensesCatalog: Record<string, LicenseInfo> = {
     repoUrl: 'https://github.com/cardinal-organization/cardinal-blueprints',
     summary: {
       ru: 'Официальный реестр проверенных шаблонов и конфигураций контейнеров экосистемы Cardinal под свободной лицензией MIT.',
-      en: 'Curated registry of production-ready container blueprints and deployment templates for Cardinal licensed under MIT.'
+      en: 'Curated registry of ready-to-deploy container blueprints and deployment templates for Cardinal licensed under MIT.'
     },
     permissions: [
       { ru: 'Коммерческое использование', en: 'Commercial use' },
@@ -267,23 +267,22 @@ const licensesCatalog: Record<string, LicenseInfo> = {
   }
 }
 
-// Alias lookup
 function resolveLicenseKey(input: string): string {
-  const norm = input.toLowerCase()
-  if (norm.includes('site') || norm.includes('website') || norm === 'mit' || norm.includes('animesao')) {
-    return 'website'
-  }
-  if (norm.includes('blueprint')) {
+  const norm = input.toLowerCase().trim()
+  if (norm === 'cardinal-blueprints' || norm.includes('blueprint')) {
     return 'cardinal-blueprints'
   }
-  if (norm.includes('wing') || norm.includes('agpl')) {
+  if (norm === 'cardinal-wings' || norm.includes('wing') || norm.includes('agpl')) {
     return 'cardinal-wings'
   }
-  if (norm.includes('panel')) {
+  if (norm === 'cardinal-panel' || norm.includes('panel')) {
     return 'cardinal-panel'
   }
-  if (norm.includes('cardinal') || norm.includes('apache')) {
+  if (norm === 'cardinal' || norm.includes('apache')) {
     return 'cardinal'
+  }
+  if (norm === 'animesao-site' || norm.includes('site') || norm.includes('website') || norm === 'mit' || norm.includes('animesao')) {
+    return 'website'
   }
   return 'website'
 }
@@ -292,8 +291,7 @@ const licenseEntries = computed(() => Object.values(licensesCatalog))
 
 const activeLicenseData = computed<LicenseInfo>(() => {
   const resolved = resolveLicenseKey(currentLicense.value)
-  const item = licensesCatalog[resolved] || licensesCatalog.website
-  return (item || licensesCatalog['website']) as LicenseInfo
+  return (licensesCatalog[resolved] ?? licensesCatalog.website) as LicenseInfo
 })
 
 watch(isOpen, async (val) => {
@@ -343,193 +341,171 @@ onMounted(() => {
   <dialog
     ref="dialogRef"
     aria-labelledby="license-dialog-title"
-    class="m-auto border border-white/[0.12] bg-[#10121a] text-zinc-100 rounded-2xl shadow-2xl shadow-black/80 p-0 max-w-2xl w-[92vw] overflow-hidden backdrop:bg-black/75 backdrop:backdrop-blur-md"
+    class="m-auto border border-[#bee4d8]/22 bg-[#0a1414] text-[#f0efe2] p-0 max-w-2xl w-[92vw] overflow-hidden shadow-2xl shadow-black/80 hud-corners"
     @click="onBackdropClick"
   >
     <div class="flex flex-col max-h-[85vh]">
-      <!-- Header Bar with Cybernetic Styling -->
-      <header class="px-6 py-4 bg-[#151722] border-b border-white/[0.08] flex items-center justify-between gap-4 card-sheen">
+      <!-- Header -->
+      <header class="px-6 py-4 bg-[#0d1b1b] border-b border-[#bee4d8]/12 flex items-center justify-between gap-4">
         <div class="space-y-1">
-          <div class="inline-flex items-center gap-2 px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/25">
-            <UIcon
-              name="i-lucide-scale"
-              class="w-3 h-3 text-amber-400"
+          <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#34d3aa]">
+            <TacticalCross
+              tone="mint"
+              :size="10"
             />
             <span>{{ activeLicenseData.project[locale as 'ru' | 'en'] }} · {{ activeLicenseData.spdx }}</span>
           </div>
           <h2
             id="license-dialog-title"
-            class="text-lg sm:text-xl font-bold font-mono text-white flex items-center gap-2.5"
+            class="text-lg sm:text-xl font-semibold text-[#f0efe2] flex flex-wrap items-center gap-2.5"
           >
             <span>{{ activeLicenseData.name }}</span>
-            <span class="text-xs font-mono px-2 py-0.5 rounded bg-[#1e2230] text-zinc-300 border border-white/[0.08]">
+            <span class="text-[11px] font-mono px-2 py-0.5 bg-[#070f0f] text-[#ebe9d3] border border-[#ebe9d3]/22">
               {{ activeLicenseData.badge }}
             </span>
           </h2>
         </div>
 
-        <!-- Proportional square close button with hover rotation -->
         <button
           ref="closeButtonRef"
           type="button"
-          class="group relative flex items-center justify-center w-8 h-8 min-w-8 min-h-8 max-w-8 max-h-8 aspect-square p-0 rounded-lg border border-white/[0.1] bg-[#1a1d28] hover:bg-[#252a3a] hover:border-amber-500/50 text-zinc-400 hover:text-white transition-all duration-200 card-sheen cursor-pointer shrink-0 focus-visible:outline active:scale-95"
+          class="group flex items-center justify-center w-8 h-8 border border-[#bee4d8]/18 bg-[#070f0f] hover:border-[#34d3aa]/60 text-[#83a39a] hover:text-[#f0efe2] transition-colors cursor-pointer shrink-0 active:scale-95"
           :aria-label="locale === 'ru' ? 'Закрыть окно лицензии' : 'Close license dialog'"
           @click="closeLicenseModal"
         >
           <UIcon
             name="i-lucide-x"
-            class="w-4 h-4 transition-transform duration-200 group-hover:rotate-90 group-hover:text-amber-400"
+            class="w-4 h-4 transition-transform duration-200 group-hover:rotate-90 group-hover:text-[#34d3aa]"
           />
         </button>
       </header>
 
-      <!-- Segmented Control Tabs (Clean 5-segment layout, no horizontal scrollbar) -->
-      <div class="px-5 py-3 bg-[#0d0e14] border-b border-white/[0.06]">
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 p-1 rounded-xl bg-[#12141c] border border-white/[0.08] text-xs font-mono">
+      <!-- 5-Segment Tabs -->
+      <div class="px-6 py-3 bg-[#070f0f] border-b border-[#bee4d8]/10">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-1 font-mono text-xs">
           <button
             v-for="(entry, idx) in licenseEntries"
             :key="entry.key"
             type="button"
-            class="px-2.5 py-1.5 rounded-lg text-center transition-all duration-200 cursor-pointer font-medium text-xs flex items-center justify-center gap-1.5 border"
+            class="px-2.5 py-1.5 text-center transition-colors duration-150 cursor-pointer border"
             :class="[
               activeLicenseData.key === entry.key
-                ? 'bg-[#1b1e2a] text-white border-amber-500/50 card-sheen shadow-sm shadow-amber-500/10'
-                : 'bg-transparent text-zinc-400 hover:text-white hover:bg-white/[0.04] border-transparent',
+                ? 'bg-[#34d3aa]/14 text-[#34d3aa] border-[#34d3aa]/50 font-semibold'
+                : 'bg-[#0c1717] text-[#83a39a] border-[#bee4d8]/10 hover:text-[#f0efe2] hover:border-[#bee4d8]/25',
               idx === 4 ? 'col-span-2 sm:col-span-1' : ''
             ]"
             @click="openLicenseModal(entry.key)"
           >
-            <span
-              v-if="activeLicenseData.key === entry.key"
-              class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"
-            />
-            <span class="truncate">{{ entry.tabLabel }}</span>
+            {{ entry.tabLabel }}
           </button>
         </div>
       </div>
 
-      <!-- Scrollable Modal Body -->
-      <div class="p-6 overflow-y-auto space-y-6 flex-1 text-sm">
-        <!-- Summary Callout -->
-        <div class="p-4 rounded-xl bg-[#141620] border border-white/[0.06] text-zinc-300 leading-relaxed font-sans card-sheen">
-          <p>{{ activeLicenseData.summary[locale as 'ru' | 'en'] }}</p>
-        </div>
+      <!-- Body -->
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <p class="text-sm text-[#c1d3cb] leading-relaxed p-4 bg-[#0c1717] border border-[#bee4d8]/10">
+          {{ activeLicenseData.summary[locale as 'ru' | 'en'] }}
+        </p>
 
-        <!-- 3-Column Permissions Matrix -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
-          <!-- Permissions -->
-          <div class="p-3.5 rounded-xl bg-[#141720] border border-white/[0.06] space-y-2">
-            <div class="flex items-center gap-1.5 text-emerald-400 font-semibold">
-              <UIcon
-                name="i-lucide-check-circle"
-                class="w-4 h-4"
-              />
-              <span>{{ locale === 'ru' ? 'Разрешено' : 'Permissions' }}</span>
+        <!-- 3-Column Matrix -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-px bg-[#bee4d8]/12 border border-[#bee4d8]/12 font-mono text-xs">
+          <div class="p-4 bg-[#0c1717] space-y-2">
+            <div class="text-[#34d3aa] font-semibold uppercase tracking-wider text-[11px]">
+              {{ locale === 'ru' ? 'Разрешено' : 'Permissions' }}
             </div>
-            <ul class="space-y-1 text-zinc-400 text-[11px]">
+            <ul class="space-y-1.5 text-[#c1d3cb] text-[11px]">
               <li
                 v-for="item in activeLicenseData.permissions"
                 :key="item.en"
-                class="flex items-center gap-1.5"
+                class="flex items-start gap-1.5"
               >
-                <span class="text-emerald-500/80">✓</span>
+                <span class="text-[#34d3aa]">✓</span>
                 <span>{{ item[locale as 'ru' | 'en'] }}</span>
               </li>
             </ul>
           </div>
 
-          <!-- Limitations -->
-          <div class="p-3.5 rounded-xl bg-[#141720] border border-white/[0.06] space-y-2">
-            <div class="flex items-center gap-1.5 text-rose-400 font-semibold">
-              <UIcon
-                name="i-lucide-x-circle"
-                class="w-4 h-4"
-              />
-              <span>{{ locale === 'ru' ? 'Ограничения' : 'Limitations' }}</span>
+          <div class="p-4 bg-[#0c1717] space-y-2">
+            <div class="text-[#e05a47] font-semibold uppercase tracking-wider text-[11px]">
+              {{ locale === 'ru' ? 'Ограничения' : 'Limitations' }}
             </div>
-            <ul class="space-y-1 text-zinc-400 text-[11px]">
+            <ul class="space-y-1.5 text-[#c1d3cb] text-[11px]">
               <li
                 v-for="item in activeLicenseData.limitations"
                 :key="item.en"
-                class="flex items-center gap-1.5"
+                class="flex items-start gap-1.5"
               >
-                <span class="text-rose-500/80">✕</span>
+                <span class="text-[#e05a47]">×</span>
                 <span>{{ item[locale as 'ru' | 'en'] }}</span>
               </li>
             </ul>
           </div>
 
-          <!-- Conditions -->
-          <div class="p-3.5 rounded-xl bg-[#141720] border border-white/[0.06] space-y-2">
-            <div class="flex items-center gap-1.5 text-amber-400 font-semibold">
-              <UIcon
-                name="i-lucide-info"
-                class="w-4 h-4"
-              />
-              <span>{{ locale === 'ru' ? 'Условия' : 'Conditions' }}</span>
+          <div class="p-4 bg-[#0c1717] space-y-2">
+            <div class="text-[#ebe9d3] font-semibold uppercase tracking-wider text-[11px]">
+              {{ locale === 'ru' ? 'Условия' : 'Conditions' }}
             </div>
-            <ul class="space-y-1 text-zinc-400 text-[11px]">
+            <ul class="space-y-1.5 text-[#c1d3cb] text-[11px]">
               <li
                 v-for="item in activeLicenseData.conditions"
                 :key="item.en"
-                class="flex items-center gap-1.5"
+                class="flex items-start gap-1.5"
               >
-                <span class="text-amber-500/80">ℹ</span>
+                <span class="text-[#ebe9d3]">!</span>
                 <span>{{ item[locale as 'ru' | 'en'] }}</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <!-- Full License Text Code Box -->
+        <!-- Full License Text -->
         <div class="space-y-2">
-          <div class="flex items-center justify-between text-xs font-mono text-zinc-400">
-            <span class="uppercase tracking-wider text-[10px] text-zinc-500">
-              {{ locale === 'ru' ? 'Официальный текст лицензии' : 'Full License Text' }}
+          <div class="flex items-center justify-between text-[11px] font-mono text-[#83a39a]">
+            <span class="uppercase tracking-wider">
+              {{ locale === 'ru' ? 'Текст лицензии' : 'License Text' }}
             </span>
-            <span class="text-[10px] text-zinc-500">SPDX: {{ activeLicenseData.spdx }}</span>
+            <span>SPDX: {{ activeLicenseData.spdx }}</span>
           </div>
-
-          <pre class="p-4 rounded-xl bg-[#090a0e] border border-white/[0.08] text-zinc-300 font-mono text-[11px] sm:text-xs leading-relaxed overflow-x-auto whitespace-pre-wrap select-all max-h-60 overflow-y-auto"><code>{{ activeLicenseData.text }}</code></pre>
+          <pre class="p-4 bg-[#050a0a] border border-[#bee4d8]/12 text-[#c1d3cb] font-mono text-[11px] leading-relaxed overflow-x-auto whitespace-pre-wrap select-all max-h-56 overflow-y-auto"><code>{{ activeLicenseData.text }}</code></pre>
         </div>
       </div>
 
-      <!-- Footer Action Row -->
-      <footer class="px-6 py-4 bg-[#151722] border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+      <!-- Footer -->
+      <footer class="px-6 py-4 bg-[#0d1b1b] border-t border-[#bee4d8]/12 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
         <a
           :href="activeLicenseData.repoUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+          class="inline-flex items-center gap-1.5 text-[#c1d3cb] hover:text-[#34d3aa] transition-colors"
         >
           <UIcon
             name="i-simple-icons-github"
-            class="w-4 h-4 text-zinc-400"
+            class="w-4 h-4"
           />
-          <span>{{ locale === 'ru' ? 'Репозиторий проекта' : 'Project repository' }}</span>
+          <span>{{ locale === 'ru' ? 'Репозиторий' : 'Repository' }}</span>
           <UIcon
-            name="i-lucide-external-link"
-            class="w-3 h-3 text-zinc-500"
+            name="i-lucide-arrow-up-right"
+            class="w-3 h-3"
           />
         </a>
 
         <div class="flex items-center gap-2">
           <button
             type="button"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/[0.08] bg-[#1a1d28] hover:bg-[#232736] text-zinc-300 hover:text-white transition-all duration-150 card-sheen cursor-pointer interactive-tap"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#bee4d8]/18 bg-[#070f0f] hover:border-[#34d3aa]/45 text-[#c1d3cb] hover:text-[#f0efe2] transition-colors cursor-pointer interactive-tap"
             @click="copyLicenseText"
           >
             <UIcon
               :name="copied ? 'i-lucide-check' : 'i-lucide-copy'"
-              class="w-3.5 h-3.5 transition-transform"
-              :class="copied ? 'text-emerald-400 scale-110' : ''"
+              class="w-3.5 h-3.5"
+              :class="copied ? 'text-[#34d3aa]' : ''"
             />
-            <span>{{ copied ? (locale === 'ru' ? 'Скопировано!' : 'Copied!') : (locale === 'ru' ? 'Скопировать текст' : 'Copy Text') }}</span>
+            <span>{{ copied ? (locale === 'ru' ? 'Скопировано' : 'Copied') : (locale === 'ru' ? 'Копировать' : 'Copy') }}</span>
           </button>
 
           <button
             type="button"
-            class="px-4 py-2 rounded-xl bg-zinc-100 text-black font-semibold hover:bg-white transition-colors cursor-pointer interactive-tap"
+            class="px-4 py-1.5 bg-[#ebe9d3] text-[#070f0f] font-bold hover:bg-[#f6f5e6] transition-colors cursor-pointer interactive-tap cut-corner-sm"
             @click="closeLicenseModal"
           >
             {{ locale === 'ru' ? 'Закрыть' : 'Close' }}
@@ -541,15 +517,14 @@ onMounted(() => {
 </template>
 
 <style scoped>
-/* Modal styling and transitions adhering to modern-web-guidance */
 dialog:modal {
   overscroll-behavior: contain;
-  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              overlay 0.25s allow-discrete,
-              display 0.25s allow-discrete;
+  transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              overlay 0.22s allow-discrete,
+              display 0.22s allow-discrete;
   opacity: 0;
-  transform: scale(0.96) translateY(12px);
+  transform: scale(0.97) translateY(10px);
 }
 
 dialog[open]:modal {
@@ -560,19 +535,19 @@ dialog[open]:modal {
 @starting-style {
   dialog[open]:modal {
     opacity: 0;
-    transform: scale(0.96) translateY(12px);
+    transform: scale(0.97) translateY(10px);
   }
 }
 
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background: rgba(5, 7, 10, 0.78);
+  background: rgba(3, 8, 8, 0.8);
   backdrop-filter: blur(8px);
   opacity: 0;
-  transition: opacity 0.25s ease-out,
-              overlay 0.25s allow-discrete,
-              display 0.25s allow-discrete;
+  transition: opacity 0.22s ease-out,
+              overlay 0.22s allow-discrete,
+              display 0.22s allow-discrete;
 }
 
 dialog[open]::backdrop {

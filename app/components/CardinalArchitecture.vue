@@ -1,59 +1,125 @@
 <script setup lang="ts">
+import { ref, computed } from 'vue'
+import { publicContacts } from '~/data/links'
 import { useProjectVersions } from '~/composables/useProjectVersions'
+import type { TerminalTabId } from '~/components/TerminalPreview.vue'
+
+withDefaults(
+  defineProps<{
+    showTerminal?: boolean
+  }>(),
+  {
+    showTerminal: true
+  }
+)
 
 const { locale, t } = useI18n()
 const localePath = useLocalePath()
 const { getVersion } = useProjectVersions()
+
+const selectedNode = ref<TerminalTabId>('runtime')
+
+interface EcosystemModule {
+  id: TerminalTabId
+  slug: string
+  code: string
+  role: string
+  title: string
+  portOrHint: string
+  protocolToNext?: string
+  descriptionKey: string
+  stack: string
+  repoUrl: string
+  tone: 'mint' | 'cream' | 'signal'
+}
+
+const modules = computed<EcosystemModule[]>(() => [
+  {
+    id: 'panel',
+    slug: 'cardinal-panel',
+    code: 'M-01',
+    role: 'Control Plane',
+    title: 'Cardinal Panel',
+    portOrHint: ':3000',
+    protocolToNext: 'REST / SSE',
+    descriptionKey: 'cardinalSection.panelDesc',
+    stack: 'Nuxt 4 · Drizzle ORM · WebSocket · Monaco',
+    repoUrl: publicContacts.cardinalPanelRepo || 'https://github.com/animesao/cardinal-panel',
+    tone: 'cream'
+  },
+  {
+    id: 'wings',
+    slug: 'cardinal-wings',
+    code: 'M-02',
+    role: 'API Daemon',
+    title: 'Cardinal Wings',
+    portOrHint: ':8080',
+    protocolToNext: 'HTTP / CLI',
+    descriptionKey: 'cardinalSection.wingsDesc',
+    stack: 'Go · REST · SSE · SFTP · Bearer RBAC',
+    repoUrl: publicContacts.cardinalWingsRepo || 'https://github.com/animesao/cardinal-wings',
+    tone: 'mint'
+  },
+  {
+    id: 'runtime',
+    slug: 'cardinal',
+    code: 'M-03',
+    role: 'Core Runtime',
+    title: 'Cardinal',
+    portOrHint: '~5 MB bin',
+    protocolToNext: 'Manifests',
+    descriptionKey: 'cardinalSection.runtimeDesc',
+    stack: 'Go · cgroups v2 · Namespaces · OverlayFS',
+    repoUrl: publicContacts.cardinalRepo || 'https://github.com/animesao/cardinal',
+    tone: 'signal'
+  },
+  {
+    id: 'blueprints',
+    slug: 'cardinal-blueprints',
+    code: 'M-04',
+    role: 'Registry',
+    title: 'Cardinal Blueprints',
+    portOrHint: 'JSON',
+    descriptionKey: 'cardinalSection.blueprintsDesc',
+    stack: '27 Templates · OCI · CLI & Panel',
+    repoUrl: publicContacts.cardinalBlueprintsRepo || 'https://github.com/cardinal-organization/cardinal-blueprints',
+    tone: 'mint'
+  }
+])
+
+function selectModule(id: TerminalTabId) {
+  selectedNode.value = id
+}
 </script>
 
 <template>
-  <div class="rounded-2xl border border-white/[0.08] bg-[#14161f] card-sheen p-6 sm:p-8 relative overflow-hidden shadow-2xl shadow-black/40">
-    <!-- Ambient subtle amber & emerald background lighting -->
-    <div class="absolute top-0 right-0 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
-    <div class="absolute -bottom-10 -left-10 w-80 h-80 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
-
-    <!-- Top Badge & Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/[0.08] relative z-10">
-      <div>
-        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/25 text-amber-400 font-mono text-xs tracking-wider uppercase mb-2 card-sheen">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-          {{ t('cardinalSection.eyebrow') }}
+  <div class="border border-[#bee4d8]/15 hud-surface hud-corners overflow-hidden">
+    <!-- Top Header Band -->
+    <div class="p-6 sm:p-8 border-b border-[#bee4d8]/10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div class="space-y-2.5 max-w-2xl">
+        <div class="flex items-center gap-2.5 font-mono text-[11px] tracking-[0.18em] uppercase text-[#34d3aa]">
+          <TacticalCross
+            tone="signal"
+            :size="12"
+          />
+          <span>01 // {{ t('cardinalSection.eyebrow') }}</span>
+          <span class="text-[#83a39a] hidden sm:inline">· カーディナル</span>
         </div>
-        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white font-mono">
+        <h2 class="text-2xl sm:text-4xl font-display font-bold tracking-tight text-[#f0efe2]">
           {{ t('cardinalSection.title') }}
         </h2>
+        <p class="text-sm sm:text-base text-[#c1d3cb] leading-relaxed">
+          {{ t('cardinalSection.subtitle') }}
+        </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
         <a
-          href="https://dsc.gg/cardinal-organization"
+          v-if="publicContacts.cardinalRepo"
+          :href="publicContacts.cardinalRepo"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#5865F2]/15 border border-[#5865F2]/30 text-[#99a2fe] hover:text-white hover:bg-[#5865F2]/25 font-mono text-xs font-semibold transition-all duration-150 shadow-md shadow-black/30 hover:-translate-y-0.5 cursor-pointer card-sheen"
-        >
-          <UIcon
-            name="i-simple-icons-discord"
-            class="w-3.5 h-3.5 text-[#5865F2]"
-          />
-          <span>Discord</span>
-        </a>
-        <a
-          href="https://github.com/cardinal-organization"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 font-mono text-xs font-semibold hover:bg-amber-500/20 transition-all duration-150 shadow-md shadow-black/30 hover:-translate-y-0.5 cursor-pointer card-sheen"
-        >
-          <UIcon
-            name="i-simple-icons-github"
-            class="w-3.5 h-3.5 text-amber-400"
-          />
-          <span>cardinal-organization</span>
-        </a>
-        <a
-          href="https://github.com/animesao/cardinal"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-100 text-black font-mono text-xs font-bold hover:bg-white transition-all duration-150 shadow-md shadow-black/30 hover:-translate-y-0.5 cursor-pointer"
+          class="inline-flex items-center gap-2 px-4 py-2 bg-[#ebe9d3] text-[#070f0f] font-mono text-xs font-bold hover:bg-[#f6f5e6] transition-colors cut-corner-sm"
         >
           <UIcon
             name="i-simple-icons-github"
@@ -61,320 +127,213 @@ const { getVersion } = useProjectVersions()
           />
           <span>animesao/cardinal</span>
         </a>
-      </div>
-    </div>
-
-    <!-- Core Philosophy Callout -->
-    <div class="my-6 p-4 rounded-xl bg-[#0a0b0f] border border-white/[0.06] card-sheen font-mono text-center">
-      <span class="text-xs text-zinc-500 uppercase tracking-widest block mb-1">
-        {{ locale === 'ru' ? 'Инженерная философия' : 'Engineering Principle' }}
-      </span>
-      <p class="text-base sm:text-lg font-bold text-amber-400">
-        "No daemon. No Docker. Just containers."
-      </p>
-    </div>
-
-    <!-- Live Animated Data Flow Diagram (Browser -> Panel -> Wings -> Cardinal) -->
-    <div class="hidden lg:flex items-center justify-between px-6 py-3.5 mb-6 rounded-xl bg-[#0a0b0f] border border-white/[0.08] text-zinc-400 font-mono text-xs card-sheen">
-      <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-        <span class="text-zinc-200 font-semibold">Browser UI</span>
-      </div>
-      <div class="flex-1 max-w-[130px] mx-3 flex flex-col items-center">
-        <span class="text-[9px] text-zinc-500 uppercase tracking-wider mb-1">HTTPS / WSS</span>
-        <svg
-          class="w-full h-2 text-cyan-400/70"
-          viewBox="0 0 100 8"
-          fill="none"
+        <a
+          v-if="publicContacts.cardinalOrg"
+          :href="publicContacts.cardinalOrg"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-3.5 py-2 border border-[#bee4d8]/18 bg-[#070f0f] text-[#c1d3cb] hover:text-[#34d3aa] hover:border-[#34d3aa]/45 font-mono text-xs transition-colors"
         >
-          <line
-            x1="0"
-            y1="4"
-            x2="100"
-            y2="4"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-dasharray="4 4"
-            class="animate-flow-dash"
+          <UIcon
+            name="i-lucide-layers"
+            class="w-3.5 h-3.5 text-[#34d3aa]"
           />
-        </svg>
-      </div>
-      <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-        <span class="text-amber-300 font-semibold">Cardinal Panel</span>
-        <span class="text-[10px] text-zinc-500">:3000</span>
-      </div>
-      <div class="flex-1 max-w-[130px] mx-3 flex flex-col items-center">
-        <span class="text-[9px] text-zinc-500 uppercase tracking-wider mb-1">REST / SSE</span>
-        <svg
-          class="w-full h-2 text-amber-400/70"
-          viewBox="0 0 100 8"
-          fill="none"
+          <span>cardinal-org</span>
+        </a>
+        <a
+          v-if="publicContacts.discord"
+          :href="publicContacts.discord"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-3.5 py-2 border border-[#bee4d8]/18 bg-[#070f0f] text-[#c1d3cb] hover:text-[#f0efe2] hover:border-[#34d3aa]/45 font-mono text-xs transition-colors"
         >
-          <line
-            x1="0"
-            y1="4"
-            x2="100"
-            y2="4"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-dasharray="4 4"
-            class="animate-flow-dash"
+          <UIcon
+            name="i-simple-icons-discord"
+            class="w-3.5 h-3.5 text-[#34d3aa]"
           />
-        </svg>
-      </div>
-      <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-        <span class="text-emerald-300 font-semibold">Cardinal Wings</span>
-        <span class="text-[10px] text-zinc-500">:8080</span>
-      </div>
-      <div class="flex-1 max-w-[130px] mx-3 flex flex-col items-center">
-        <span class="text-[9px] text-zinc-500 uppercase tracking-wider mb-1">UNIX / CLI</span>
-        <svg
-          class="w-full h-2 text-emerald-400/70"
-          viewBox="0 0 100 8"
-          fill="none"
-        >
-          <line
-            x1="0"
-            y1="4"
-            x2="100"
-            y2="4"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-dasharray="4 4"
-            class="animate-flow-dash"
-          />
-        </svg>
-      </div>
-      <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse" />
-        <span class="text-rose-300 font-semibold">Cardinal Runtime</span>
+          <span>Discord</span>
+        </a>
       </div>
     </div>
 
-    <!-- Architecture Grid / Components Diagram -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
-      <!-- 1. Cardinal Runtime -->
-      <article class="flex flex-col rounded-xl border border-white/[0.08] bg-[#1a1d28] card-sheen p-5 hover:border-amber-500/50 hover:bg-[#1e2230] transition-all duration-200 hover:-translate-y-0.5 group">
-        <header class="flex items-center justify-between mb-3">
-          <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20 card-sheen">
-            Core Runtime
-          </span>
-          <span class="text-[11px] font-mono text-emerald-400 flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            {{ getVersion('cardinal') }}
-          </span>
-        </header>
+    <!-- Interactive Architecture Pipeline Strip (Responsive: horizontal on desktop, stacked chain on mobile) -->
+    <div class="px-6 sm:px-8 py-5 bg-[#081111] border-b border-[#bee4d8]/10 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+        <span class="text-[#83a39a] uppercase tracking-[0.14em]">
+          {{ locale === 'ru' ? 'Поток данных · выбери узел' : 'Data flow · select node' }}
+        </span>
+        <span class="text-[#ebe9d3] font-medium">
+          "{{ t('cardinalSection.philosophy') }}"
+        </span>
+      </div>
 
-        <h3 class="text-lg font-bold text-white font-mono mb-2 group-hover:text-amber-300 transition-colors">
-          Cardinal
-        </h3>
+      <div class="flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-0">
+        <!-- Browser Origin -->
+        <div class="inline-flex items-center gap-2 px-3 py-2 border border-[#bee4d8]/10 bg-[#0c1717] font-mono text-xs text-[#83a39a] shrink-0">
+          <UIcon
+            name="i-lucide-monitor"
+            class="w-3.5 h-3.5 text-[#c1d3cb]"
+          />
+          <span class="text-[#c1d3cb]">Browser</span>
+        </div>
 
-        <p class="text-xs text-zinc-300 leading-relaxed flex-1">
-          {{ t('cardinalSection.runtimeDesc') }}
-        </p>
+        <!-- Connector to Panel -->
+        <div class="hidden lg:flex flex-1 min-w-[44px] flex-col items-center px-1.5">
+          <span class="text-[9px] font-mono text-[#83a39a] uppercase tracking-wider mb-0.5">HTTPS/WSS</span>
+          <svg
+            class="w-full h-2 text-[#34d3aa]/60"
+            viewBox="0 0 80 8"
+            fill="none"
+          >
+            <line
+              x1="0"
+              y1="4"
+              x2="80"
+              y2="4"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-dasharray="4 4"
+              class="animate-flow-dash"
+            />
+          </svg>
+        </div>
 
-        <footer class="pt-4 mt-4 border-t border-white/[0.08] space-y-2.5">
-          <div class="text-[11px] font-mono text-zinc-400">
-            <span class="text-zinc-500">Stack:</span> Go · cgroups v2 · Namespaces · OverlayFS
+        <template
+          v-for="(mod, idx) in modules"
+          :key="mod.id"
+        >
+          <!-- Mobile vertical arrow hint -->
+          <div class="flex lg:hidden items-center gap-2 pl-4 text-[10px] font-mono text-[#83a39a]">
+            <UIcon
+              name="i-lucide-corner-down-right"
+              class="w-3 h-3 text-[#34d3aa]/70"
+            />
+            <span>{{ idx === 0 ? 'HTTPS / WSS' : modules[idx - 1]?.protocolToNext }}</span>
           </div>
-          <div class="flex items-center justify-between">
-            <NuxtLink
-              :to="localePath('/projects/cardinal')"
-              class="inline-flex items-center gap-1.5 text-xs font-mono text-amber-400 hover:text-amber-300 font-semibold"
-            >
-              <span>{{ t('common.readMore') }}</span>
-              <UIcon
-                name="i-lucide-arrow-right"
-                class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"
+
+          <button
+            type="button"
+            class="inline-flex items-center justify-between lg:justify-start gap-2 px-3 py-2 border font-mono text-xs transition-all duration-150 cursor-pointer interactive-tap shrink-0"
+            :class="selectedNode === mod.id
+              ? 'bg-[#34d3aa]/14 border-[#34d3aa]/70 text-[#f0efe2] font-semibold'
+              : 'bg-[#0c1717] border-[#bee4d8]/12 text-[#c1d3cb] hover:border-[#34d3aa]/40 hover:text-[#f0efe2]'"
+            @click="selectModule(mod.id)"
+          >
+            <span class="inline-flex items-center gap-2">
+              <TacticalCross
+                :tone="selectedNode === mod.id ? 'mint' : mod.tone"
+                :size="10"
               />
-            </NuxtLink>
-            <a
-              href="https://github.com/animesao/cardinal"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-zinc-400 hover:text-white transition-colors"
-              aria-label="Cardinal GitHub"
+              <span>{{ mod.title }}</span>
+            </span>
+            <span class="text-[10px] text-[#83a39a]">{{ mod.portOrHint }}</span>
+          </button>
+
+          <div
+            v-if="mod.protocolToNext"
+            class="hidden lg:flex flex-1 min-w-[44px] flex-col items-center px-1.5"
+          >
+            <span class="text-[9px] font-mono text-[#83a39a] uppercase tracking-wider mb-0.5">{{ mod.protocolToNext }}</span>
+            <svg
+              class="w-full h-2 text-[#34d3aa]/60"
+              viewBox="0 0 80 8"
+              fill="none"
             >
-              <UIcon
-                name="i-simple-icons-github"
-                class="w-3.5 h-3.5"
+              <line
+                x1="0"
+                y1="4"
+                x2="80"
+                y2="4"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-dasharray="4 4"
+                class="animate-flow-dash"
               />
-            </a>
+            </svg>
           </div>
-        </footer>
-      </article>
-
-      <!-- 2. Cardinal Wings -->
-      <article class="flex flex-col rounded-xl border border-white/[0.08] bg-[#1a1d28] card-sheen p-5 hover:border-emerald-500/50 hover:bg-[#1e2230] transition-all duration-200 hover:-translate-y-0.5 group">
-        <header class="flex items-center justify-between mb-3">
-          <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 card-sheen">
-            API Daemon
-          </span>
-          <span class="text-[11px] font-mono text-emerald-400 flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            {{ getVersion('cardinal-wings') }}
-          </span>
-        </header>
-
-        <h3 class="text-lg font-bold text-white font-mono mb-2 group-hover:text-emerald-300 transition-colors">
-          Cardinal Wings
-        </h3>
-
-        <p class="text-xs text-zinc-300 leading-relaxed flex-1">
-          {{ t('cardinalSection.wingsDesc') }}
-        </p>
-
-        <footer class="pt-4 mt-4 border-t border-white/[0.08] space-y-2.5">
-          <div class="text-[11px] font-mono text-zinc-400">
-            <span class="text-zinc-500">Stack:</span> Go · REST · SSE · SFTP · Bearer RBAC
-          </div>
-          <div class="flex items-center justify-between">
-            <NuxtLink
-              :to="localePath('/projects/cardinal-wings')"
-              class="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 hover:text-emerald-300 font-semibold"
-            >
-              <span>{{ t('common.readMore') }}</span>
-              <UIcon
-                name="i-lucide-arrow-right"
-                class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"
-              />
-            </NuxtLink>
-            <a
-              href="https://github.com/animesao/cardinal-wings"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-zinc-400 hover:text-white transition-colors"
-              aria-label="Cardinal Wings GitHub"
-            >
-              <UIcon
-                name="i-simple-icons-github"
-                class="w-3.5 h-3.5"
-              />
-            </a>
-          </div>
-        </footer>
-      </article>
-
-      <!-- 3. Cardinal Panel -->
-      <article class="flex flex-col rounded-xl border border-white/[0.08] bg-[#1a1d28] card-sheen p-5 hover:border-amber-500/50 hover:bg-[#1e2230] transition-all duration-200 hover:-translate-y-0.5 group">
-        <header class="flex items-center justify-between mb-3">
-          <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20 card-sheen">
-            Control Plane
-          </span>
-          <span class="text-[11px] font-mono text-emerald-400 flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            {{ getVersion('cardinal-panel') }}
-          </span>
-        </header>
-
-        <h3 class="text-lg font-bold text-white font-mono mb-2 group-hover:text-amber-300 transition-colors">
-          Cardinal Panel
-        </h3>
-
-        <p class="text-xs text-zinc-300 leading-relaxed flex-1">
-          {{ t('cardinalSection.panelDesc') }}
-        </p>
-
-        <footer class="pt-4 mt-4 border-t border-white/[0.08] space-y-2.5">
-          <div class="text-[11px] font-mono text-zinc-400">
-            <span class="text-zinc-500">Stack:</span> Nuxt 4 · Drizzle ORM · WebSocket · Monaco
-          </div>
-          <div class="flex items-center justify-between">
-            <NuxtLink
-              :to="localePath('/projects/cardinal-panel')"
-              class="inline-flex items-center gap-1.5 text-xs font-mono text-amber-400 hover:text-amber-300 font-semibold"
-            >
-              <span>{{ t('common.readMore') }}</span>
-              <UIcon
-                name="i-lucide-arrow-right"
-                class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"
-              />
-            </NuxtLink>
-            <a
-              href="https://github.com/animesao/cardinal-panel"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-zinc-400 hover:text-white transition-colors"
-              aria-label="Cardinal Panel GitHub"
-            >
-              <UIcon
-                name="i-simple-icons-github"
-                class="w-3.5 h-3.5"
-              />
-            </a>
-          </div>
-        </footer>
-      </article>
-
-      <!-- 4. Cardinal Blueprints -->
-      <article class="flex flex-col rounded-xl border border-white/[0.08] bg-[#1a1d28] card-sheen p-5 hover:border-amber-500/50 hover:bg-[#1e2230] transition-all duration-200 hover:-translate-y-0.5 group">
-        <header class="flex items-center justify-between mb-3">
-          <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20 card-sheen">
-            Blueprints
-          </span>
-          <span class="text-[11px] font-mono text-emerald-400 flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            {{ getVersion('cardinal-blueprints') }}
-          </span>
-        </header>
-
-        <h3 class="text-lg font-bold text-white font-mono mb-2 group-hover:text-amber-300 transition-colors">
-          {{ t('cardinalSection.blueprintsTitle') }}
-        </h3>
-
-        <p class="text-xs text-zinc-300 leading-relaxed flex-1">
-          {{ t('cardinalSection.blueprintsDesc') }}
-        </p>
-
-        <footer class="pt-4 mt-4 border-t border-white/[0.08] space-y-2.5">
-          <div class="text-[11px] font-mono text-zinc-400">
-            <span class="text-zinc-500">Stack:</span> JSON · 27 Templates · OCI · Registry
-          </div>
-          <div class="flex items-center justify-between">
-            <NuxtLink
-              :to="localePath('/projects/cardinal-blueprints')"
-              class="inline-flex items-center gap-1.5 text-xs font-mono text-amber-400 hover:text-amber-300 font-semibold"
-            >
-              <span>{{ t('common.readMore') }}</span>
-              <UIcon
-                name="i-lucide-arrow-right"
-                class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"
-              />
-            </NuxtLink>
-            <a
-              href="https://github.com/cardinal-organization/cardinal-blueprints"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-zinc-400 hover:text-white transition-colors"
-              aria-label="Cardinal Blueprints GitHub"
-            >
-              <UIcon
-                name="i-simple-icons-github"
-                class="w-3.5 h-3.5"
-              />
-            </a>
-          </div>
-        </footer>
-      </article>
+        </template>
+      </div>
     </div>
 
-    <!-- Bottom link to full Cardinal architecture -->
-    <div class="mt-6 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
-      <span class="text-zinc-400">
-        {{ locale === 'ru' ? 'Вся экосистема: автономный рантайм на Go, REST API демон управления, веб-панель на Nuxt 4 и реестр шаблонов контейнеров.' : 'The complete ecosystem: daemonless Go runtime, REST API daemon, Nuxt 4 web panel, and curated blueprints registry.' }}
-      </span>
-      <NuxtLink
-        :to="localePath('/projects/cardinal')"
-        class="inline-flex items-center gap-1.5 text-white hover:text-amber-400 font-semibold transition-colors group"
+    <!-- Clean 4-column Shared-Hairline Module Grid (Zero nested boxes!) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-[#bee4d8]/12">
+      <article
+        v-for="mod in modules"
+        :key="mod.id"
+        class="relative flex flex-col p-6 transition-colors duration-200 cursor-pointer group"
+        :class="selectedNode === mod.id
+          ? 'bg-[#112323]'
+          : 'bg-[#0c1717] hover:bg-[#0f1d1d]'"
+        @click="selectModule(mod.id)"
       >
-        <span>{{ t('cardinalSection.viewDetails') }}</span>
-        <UIcon
-          name="i-lucide-arrow-right"
-          class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"
+        <!-- Active top edge marker -->
+        <div
+          class="absolute top-0 inset-x-0 h-[2px] transition-opacity duration-200"
+          :class="selectedNode === mod.id
+            ? (mod.tone === 'signal' ? 'bg-[#e05a47] opacity-100' : 'bg-[#34d3aa] opacity-100')
+            : 'bg-[#34d3aa] opacity-0 group-hover:opacity-40'"
+          aria-hidden="true"
         />
-      </NuxtLink>
+
+        <header class="flex items-center justify-between gap-2 mb-3 font-mono text-[11px]">
+          <span
+            class="uppercase tracking-wider"
+            :class="mod.tone === 'signal' ? 'text-[#e05a47]' : mod.tone === 'cream' ? 'text-[#ebe9d3]' : 'text-[#34d3aa]'"
+          >
+            {{ mod.code }} · {{ mod.role }}
+          </span>
+          <span class="px-1.5 py-0.5 bg-[#070f0f] border border-[#bee4d8]/14 text-[#c1d3cb] text-[10px]">
+            {{ getVersion(mod.slug) }}
+          </span>
+        </header>
+
+        <h3 class="text-lg font-semibold text-[#f0efe2] group-hover:text-[#34d3aa] transition-colors mb-2">
+          {{ mod.title }}
+        </h3>
+
+        <p class="text-sm text-[#c1d3cb]/90 leading-relaxed flex-1">
+          {{ t(mod.descriptionKey) }}
+        </p>
+
+        <footer class="pt-4 mt-5 border-t border-[#bee4d8]/10 space-y-3">
+          <div class="font-mono text-[11px] text-[#83a39a]">
+            {{ mod.stack }}
+          </div>
+          <div class="flex items-center justify-between">
+            <NuxtLink
+              :to="localePath(`/projects/${mod.slug}`)"
+              class="inline-flex items-center gap-1.5 text-xs font-mono text-[#f0efe2] hover:text-[#34d3aa] font-medium transition-colors"
+              @click.stop
+            >
+              <span>{{ t('common.readMore') }}</span>
+              <UIcon
+                name="i-lucide-arrow-right"
+                class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"
+              />
+            </NuxtLink>
+            <a
+              :href="mod.repoUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[#83a39a] hover:text-[#f0efe2] transition-colors p-1"
+              :aria-label="`${mod.title} GitHub`"
+              @click.stop
+            >
+              <UIcon
+                name="i-simple-icons-github"
+                class="w-3.5 h-3.5"
+              />
+            </a>
+          </div>
+        </footer>
+      </article>
     </div>
+
+    <!-- Synced Embedded Terminal -->
+    <TerminalPreview
+      v-if="showTerminal"
+      v-model="selectedNode"
+      embedded
+    />
   </div>
 </template>

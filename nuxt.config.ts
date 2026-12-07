@@ -23,7 +23,22 @@ export default defineNuxtConfig({
     }
   },
 
-  css: ['~/assets/css/main.css'],
+  css: [
+    '@fontsource/ibm-plex-sans/400.css',
+    '@fontsource/ibm-plex-sans/500.css',
+    '@fontsource/ibm-plex-sans/600.css',
+    '@fontsource/ibm-plex-sans/700.css',
+    '@fontsource/jetbrains-mono/400.css',
+    '@fontsource/jetbrains-mono/500.css',
+    '@fontsource/jetbrains-mono/600.css',
+    '@fontsource/unbounded/600.css',
+    '@fontsource/unbounded/700.css',
+    '~/assets/css/main.css'
+  ],
+
+  ui: {
+    fonts: false
+  },
 
   compatibilityDate: '2026-06-30',
 
@@ -70,16 +85,6 @@ export default defineNuxtConfig({
     }
   },
 
-  fonts: {
-    providers: {
-      google: false,
-      fontsource: false,
-      fontshare: false,
-      adobe: false,
-      bunny: false
-    }
-  },
-
   i18n: {
     strategy: 'prefix_except_default',
     defaultLocale: 'ru',
@@ -88,5 +93,40 @@ export default defineNuxtConfig({
       { code: 'en', language: 'en-US', name: 'English' }
     ],
     vueI18n: './i18n.config.ts'
+  },
+
+  icon: {
+    provider: 'none',
+    fallbackToApi: false,
+    clientBundle: {
+      scan: true,
+      icons: [
+        'lucide:bot',
+        'lucide:box',
+        'lucide:cpu',
+        'lucide:file-json',
+        'lucide:gamepad-2',
+        'lucide:git-branch',
+        'lucide:layers',
+        'lucide:layout-dashboard',
+        'lucide:layout-grid',
+        'lucide:sparkle',
+        'lucide:sparkles',
+        'lucide:terminal-square',
+        'lucide:tv',
+        'simple-icons:discord',
+        'simple-icons:github',
+        'simple-icons:go',
+        'simple-icons:html5',
+        'simple-icons:linux',
+        'simple-icons:nuxtdotjs',
+        'simple-icons:pnpm',
+        'simple-icons:python',
+        'simple-icons:sqlite',
+        'simple-icons:tailwindcss',
+        'simple-icons:typescript',
+        'simple-icons:vuedotjs'
+      ]
+    }
   }
 })
