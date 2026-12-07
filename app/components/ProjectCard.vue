@@ -31,7 +31,7 @@ const statusTone = computed(() => {
 </script>
 
 <template>
-  <article class="relative flex flex-col border border-[#bee4d8]/14 bg-[#0c1717] hover:bg-[#102020] hover:border-[#34d3aa]/45 transition-all duration-200 p-6 group">
+  <article class="relative flex flex-col border border-[#bee4d8]/14 bg-[#0c1717] hover:bg-[#102020] hover:border-[#34d3aa]/50 card-hover-lift p-6 group">
     <!-- Subtle top hover accent bar -->
     <div
       class="absolute top-0 left-0 right-0 h-[2px] bg-[#34d3aa] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"

@@ -93,7 +93,7 @@ function selectModule(id: TerminalTabId) {
 </script>
 
 <template>
-  <div class="border border-[#bee4d8]/15 hud-surface hud-corners overflow-hidden">
+  <div class="border border-[#bee4d8]/15 hud-surface hud-corners hud-corners-hover overflow-hidden">
     <!-- Top Header Band -->
     <div class="p-6 sm:p-8 border-b border-[#bee4d8]/10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
       <div class="space-y-2.5 max-w-2xl">
@@ -119,7 +119,7 @@ function selectModule(id: TerminalTabId) {
           :href="publicContacts.cardinalRepo"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-4 py-2 bg-[#ebe9d3] text-[#070f0f] font-mono text-xs font-bold hover:bg-[#f6f5e6] transition-colors cut-corner-sm"
+          class="inline-flex items-center gap-2 px-4 py-2 bg-[#ebe9d3] text-[#070f0f] font-mono text-xs font-bold hover:bg-[#f6f5e6] transition-colors cut-corner-sm btn-sheen interactive-tap active:scale-[0.98]"
         >
           <UIcon
             name="i-simple-icons-github"
@@ -181,20 +181,34 @@ function selectModule(id: TerminalTabId) {
         <div class="hidden lg:flex flex-1 min-w-[44px] flex-col items-center px-1.5">
           <span class="text-[9px] font-mono text-[#83a39a] uppercase tracking-wider mb-0.5">HTTPS/WSS</span>
           <svg
-            class="w-full h-2 text-[#34d3aa]/60"
-            viewBox="0 0 80 8"
+            class="w-full h-2.5 text-[#34d3aa]/65 overflow-visible"
+            viewBox="0 0 80 10"
             fill="none"
           >
             <line
               x1="0"
-              y1="4"
+              y1="5"
               x2="80"
-              y2="4"
+              y2="5"
               stroke="currentColor"
               stroke-width="1.5"
               stroke-dasharray="4 4"
               class="animate-flow-dash"
             />
+            <circle
+              r="2"
+              cy="5"
+              fill="#ebe9d3"
+              class="motion-reduce:hidden"
+            >
+              <animate
+                attributeName="cx"
+                from="0"
+                to="80"
+                dur="2.2s"
+                repeatCount="indefinite"
+              />
+            </circle>
           </svg>
         </div>
 
@@ -213,16 +227,17 @@ function selectModule(id: TerminalTabId) {
 
           <button
             type="button"
-            class="inline-flex items-center justify-between lg:justify-start gap-2 px-3 py-2 border font-mono text-xs transition-all duration-150 cursor-pointer interactive-tap shrink-0"
+            class="group inline-flex items-center justify-between lg:justify-start gap-2 px-3 py-2 border font-mono text-xs transition-all duration-200 cursor-pointer interactive-tap active:scale-[0.97] shrink-0"
             :class="selectedNode === mod.id
-              ? 'bg-[#34d3aa]/14 border-[#34d3aa]/70 text-[#f0efe2] font-semibold'
-              : 'bg-[#0c1717] border-[#bee4d8]/12 text-[#c1d3cb] hover:border-[#34d3aa]/40 hover:text-[#f0efe2]'"
+              ? 'bg-[#34d3aa]/16 border-[#34d3aa]/80 text-[#f0efe2] font-semibold shadow-[0_0_20px_-6px_rgba(52,211,170,0.45)] -translate-y-0.5'
+              : 'bg-[#0c1717] border-[#bee4d8]/12 text-[#c1d3cb] hover:border-[#34d3aa]/45 hover:text-[#f0efe2] hover:-translate-y-0.5'"
             @click="selectModule(mod.id)"
           >
             <span class="inline-flex items-center gap-2">
               <TacticalCross
                 :tone="selectedNode === mod.id ? 'mint' : mod.tone"
                 :size="10"
+                :spin="selectedNode === mod.id"
               />
               <span>{{ mod.title }}</span>
             </span>
@@ -235,20 +250,35 @@ function selectModule(id: TerminalTabId) {
           >
             <span class="text-[9px] font-mono text-[#83a39a] uppercase tracking-wider mb-0.5">{{ mod.protocolToNext }}</span>
             <svg
-              class="w-full h-2 text-[#34d3aa]/60"
-              viewBox="0 0 80 8"
+              class="w-full h-2.5 text-[#34d3aa]/65 overflow-visible"
+              viewBox="0 0 80 10"
               fill="none"
             >
               <line
                 x1="0"
-                y1="4"
+                y1="5"
                 x2="80"
-                y2="4"
+                y2="5"
                 stroke="currentColor"
                 stroke-width="1.5"
                 stroke-dasharray="4 4"
                 class="animate-flow-dash"
               />
+              <circle
+                r="2"
+                cy="5"
+                :fill="mod.tone === 'signal' ? '#e05a47' : '#34d3aa'"
+                class="motion-reduce:hidden"
+              >
+                <animate
+                  attributeName="cx"
+                  from="0"
+                  to="80"
+                  :dur="`${2.1 + idx * 0.25}s`"
+                  :begin="`${idx * 0.4}s`"
+                  repeatCount="indefinite"
+                />
+              </circle>
             </svg>
           </div>
         </template>

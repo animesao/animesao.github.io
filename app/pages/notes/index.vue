@@ -37,7 +37,8 @@ useSeoMeta({
       <article
         v-for="(note, idx) in notesData"
         :key="note.id"
-        class="border border-[#bee4d8]/14 bg-[#0c1717] hover:bg-[#102020] hover:border-[#34d3aa]/45 transition-colors p-6 sm:p-8 hud-corners group"
+        v-reveal="idx * 90"
+        class="border border-[#bee4d8]/14 bg-[#0c1717] hover:bg-[#102020] hover:border-[#34d3aa]/50 p-6 sm:p-8 hud-corners hud-corners-hover card-hover-lift group"
       >
         <header class="flex flex-wrap items-center justify-between gap-3 mb-4 font-mono text-xs">
           <div class="flex flex-wrap items-center gap-2">

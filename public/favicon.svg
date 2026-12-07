@@ -1,25 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="favBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#112424" />
-      <stop offset="100%" stop-color="#070f0f" />
+    <linearGradient id="bgPlate" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#19453e" />
+      <stop offset="52%" stop-color="#0b1f1e" />
+      <stop offset="100%" stop-color="#061010" />
     </linearGradient>
-    <linearGradient id="favMint" x1="14" y1="12" x2="50" y2="52" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ebe9d3" />
-      <stop offset="50%" stop-color="#34d3aa" />
-      <stop offset="100%" stop-color="#1ea584" />
+    <radialGradient id="topGlow" cx="50%" cy="28%" r="60%">
+      <stop offset="0%" stop-color="#34d3aa" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#34d3aa" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="borderRim" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5ce2bf" />
+      <stop offset="100%" stop-color="#1f8c71" />
+    </linearGradient>
+    <linearGradient id="badgeFill" x1="32" y1="10" x2="32" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111d1d" />
+      <stop offset="100%" stop-color="#050b0b" />
     </linearGradient>
   </defs>
+
+  <!-- Deep clinical-teal rounded-square tile with crisp high-contrast rim -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bgPlate)" />
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#topGlow)" />
+  <rect x="2.2" y="2.2" width="59.6" height="59.6" rx="13.8" stroke="url(#borderRim)" stroke-width="2.4" />
+
+  <!-- Subtle outer tactical ring glow behind the emblem -->
+  <circle cx="32" cy="36" r="21" fill="#34d3aa" fill-opacity="0.08" />
+
+  <!-- Sleek solid geometric cat-eared tactical headband badge (directly quoting the avatar) -->
   <path
-    d="M8 2H50L62 14V56C62 59.3137 59.3137 62 56 62H8C4.68629 62 2 59.3137 2 56V8C2 4.68629 4.68629 2 8 2Z"
-    fill="url(#favBg)"
+    d="M12.5 29 L14 11.5 C14.1 10.4 15.4 9.9 16.2 10.6 L26.5 19.2 H37.5 L47.8 10.6 C48.6 9.9 49.9 10.4 50 11.5 L51.5 29 L53.5 34.5 C53.5 46.8 44.6 54 32 54 C19.4 54 10.5 46.8 10.5 34.5 Z"
+    fill="url(#badgeFill)"
     stroke="#34d3aa"
-    stroke-opacity="0.45"
     stroke-width="2"
+    stroke-linejoin="round"
   />
-  <path d="M32 13L49 48H41.2L32 28.5L22.8 48H15L32 13Z" fill="url(#favMint)" />
-  <rect x="29.5" y="42" width="5" height="4" fill="#34d3aa" />
-  <rect x="25.5" y="38" width="4" height="4" fill="#34d3aa" />
-  <rect x="34.5" y="38" width="4" height="4" fill="#34d3aa" />
-  <rect x="30" y="38.5" width="4" height="3" fill="#e05a47" />
+
+  <!-- Crisp mint inner ear triangles -->
+  <polygon points="17.8,21.5 18.6,14.8 23.6,19.4" fill="#34d3aa" />
+  <polygon points="46.2,21.5 45.4,14.8 40.4,19.4" fill="#34d3aa" />
+
+  <!-- Sharp 4-segment hollow cream-ivory tactical cross (exact headband emblem, ultra-crisp at 16px) -->
+  <rect x="28" y="23.5" width="8" height="9" rx="1.2" fill="#f0efe2" />
+  <rect x="28" y="40.5" width="8" height="9" rx="1.2" fill="#f0efe2" />
+  <rect x="19" y="32.5" width="9" height="8" rx="1.2" fill="#f0efe2" />
+  <rect x="36" y="32.5" width="9" height="8" rx="1.2" fill="#f0efe2" />
+
+  <!-- Subtle mint inner accent ticks + signature vermilion center core -->
+  <rect x="29.5" y="34" width="5" height="5" rx="0.9" fill="#e05a47" />
 </svg>

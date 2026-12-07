@@ -13,7 +13,7 @@ const props = withDefaults(
 )
 
 const logoSources = [
-  '/custom/logo.svg',
+  '/custom/logo.svg?v=2',
   '/custom/logo.png',
   '/custom/logo.jpg'
 ]
@@ -64,7 +64,7 @@ const sizeClasses = computed(() => {
 <template>
   <div class="inline-flex items-center gap-3 select-none group shrink-0">
     <div
-      class="relative flex items-center justify-center rounded-sm overflow-hidden transition-transform duration-200 group-hover:scale-105 shrink-0"
+      class="relative flex items-center justify-center rounded-sm overflow-hidden transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 shrink-0"
       :class="sizeClasses.box"
     >
       <img

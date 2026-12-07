@@ -45,28 +45,37 @@ useSeoMeta({
           />
           <span>{{ t('aboutPage.eyebrow') }} · プロファイル</span>
         </div>
-        <h1 class="text-3xl sm:text-5xl font-display font-bold uppercase tracking-[0.04em] text-[#f0efe2]">
+        <h1 class="text-3xl sm:text-5xl font-display font-bold uppercase tracking-[0.04em] text-[#f0efe2] hover-glitch cursor-default select-none animate-hero-pop stagger-1">
           {{ profileData.handle }}
         </h1>
-        <p class="text-base sm:text-lg font-mono text-[#34d3aa]">
+        <p class="text-base sm:text-lg font-mono text-[#34d3aa] animate-reveal stagger-2">
           {{ profileData.tagline[locale as 'ru' | 'en'] }}
         </p>
-        <p class="text-sm sm:text-base text-[#c1d3cb] leading-relaxed">
+        <p class="text-sm sm:text-base text-[#c1d3cb] leading-relaxed animate-reveal stagger-3">
           {{ profileData.personalNote[locale as 'ru' | 'en'] }}
         </p>
       </div>
 
-      <div class="md:col-span-5">
-        <AppAvatar
-          variant="portrait"
-          show-scanlines
-          alt="animesao operator dossier portrait"
+      <div class="md:col-span-5 relative animate-hero-pop stagger-2">
+        <div
+          class="absolute -inset-3 bg-gradient-to-tr from-[#34d3aa]/15 via-transparent to-[#ebe9d3]/10 blur-2xl pointer-events-none animate-aura"
+          aria-hidden="true"
         />
+        <div class="relative animate-hud-float">
+          <AppAvatar
+            variant="portrait"
+            show-scanlines
+            alt="animesao operator dossier portrait"
+          />
+        </div>
       </div>
     </section>
 
     <!-- Positioning & Open Source -->
-    <section class="space-y-5">
+    <section
+      v-reveal
+      class="space-y-5"
+    >
       <div class="flex items-center gap-2.5 font-mono text-[11px] tracking-[0.18em] uppercase text-[#34d3aa]">
         <TacticalCross
           tone="cream"
@@ -91,7 +100,10 @@ useSeoMeta({
     </section>
 
     <!-- The Cardinal Ecosystem Story -->
-    <section class="border border-[#bee4d8]/15 hud-surface hud-corners p-6 sm:p-8 space-y-5">
+    <section
+      v-reveal
+      class="border border-[#bee4d8]/15 hud-surface hud-corners hud-corners-hover p-6 sm:p-8 space-y-5"
+    >
       <div class="flex flex-wrap items-center justify-between gap-4">
         <span class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#e05a47]">
           <TacticalCross
@@ -133,7 +145,10 @@ useSeoMeta({
     </section>
 
     <!-- AI-Assisted Workflow (4 balanced cards featuring Arena.ai!) -->
-    <section class="space-y-6">
+    <section
+      v-reveal
+      class="space-y-6"
+    >
       <div class="space-y-2.5">
         <div class="flex items-center gap-2.5 font-mono text-[11px] tracking-[0.18em] uppercase text-[#34d3aa]">
           <TacticalCross
@@ -152,9 +167,10 @@ useSeoMeta({
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-[#bee4d8]/12 border border-[#bee4d8]/12">
         <article
-          v-for="tool in profileData.workflow.tools"
+          v-for="(tool, tIdx) in profileData.workflow.tools"
           :key="tool.id"
-          class="p-6 bg-[#0c1717] hover:bg-[#102020] transition-colors space-y-3"
+          v-reveal="tIdx * 70"
+          class="group p-6 bg-[#0c1717] hover:bg-[#102020] transition-colors duration-200 space-y-3"
         >
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
@@ -199,7 +215,10 @@ useSeoMeta({
     </section>
 
     <!-- Beyond Core Focus & Interests (Minecraft, Discord Bots, Anime!) -->
-    <section class="space-y-6">
+    <section
+      v-reveal
+      class="space-y-6"
+    >
       <div class="space-y-2">
         <div class="flex items-center gap-2.5 font-mono text-[11px] tracking-[0.18em] uppercase text-[#34d3aa]">
           <TacticalCross
@@ -218,9 +237,10 @@ useSeoMeta({
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#bee4d8]/12 border border-[#bee4d8]/12">
         <article
-          v-for="area in secondaryAreas"
+          v-for="(area, aIdx) in secondaryAreas"
           :key="area.id"
-          class="flex flex-col p-6 bg-[#0c1717] space-y-3"
+          v-reveal="aIdx * 80"
+          class="flex flex-col p-6 bg-[#0c1717] hover:bg-[#102020] transition-colors duration-200 space-y-3"
         >
           <div class="flex items-center gap-2.5 text-[#ebe9d3]">
             <UIcon
@@ -248,7 +268,10 @@ useSeoMeta({
     </section>
 
     <!-- Engineering Manifesto -->
-    <section class="space-y-6">
+    <section
+      v-reveal
+      class="space-y-6"
+    >
       <div class="flex items-center gap-2.5 font-mono text-[11px] tracking-[0.18em] uppercase text-[#34d3aa]">
         <TacticalCross
           tone="signal"
@@ -277,7 +300,10 @@ useSeoMeta({
     </section>
 
     <!-- Open Source License -->
-    <section class="p-6 sm:p-8 border border-[#bee4d8]/14 bg-[#0c1717] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+    <section
+      v-reveal
+      class="p-6 sm:p-8 border border-[#bee4d8]/14 bg-[#0c1717] flex flex-col sm:flex-row sm:items-center justify-between gap-6"
+    >
       <div class="space-y-1.5 max-w-2xl">
         <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#34d3aa] flex items-center gap-2">
           <UIcon
@@ -299,7 +325,7 @@ useSeoMeta({
 
       <button
         type="button"
-        class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#ebe9d3] text-[#070f0f] font-mono text-xs font-bold hover:bg-[#f6f5e6] transition-colors cut-corner-sm cursor-pointer shrink-0 self-start sm:self-auto"
+        class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#ebe9d3] text-[#070f0f] font-mono text-xs font-bold hover:bg-[#f6f5e6] transition-all duration-200 hover:-translate-y-0.5 cut-corner-sm btn-sheen interactive-tap active:scale-[0.98] cursor-pointer shrink-0 self-start sm:self-auto"
         @click="openLicenseModal('website')"
       >
         <UIcon
@@ -311,7 +337,10 @@ useSeoMeta({
     </section>
 
     <!-- Primary Channels -->
-    <section class="space-y-6 pt-4 border-t border-[#bee4d8]/10">
+    <section
+      v-reveal
+      class="space-y-6 pt-4 border-t border-[#bee4d8]/10"
+    >
       <h2 class="text-xl font-display font-bold text-[#f0efe2]">
         {{ t('contactSection.title') }}
       </h2>

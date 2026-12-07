@@ -129,16 +129,23 @@ useSeoMeta({
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <ProjectCard
-            v-for="project in cardinalProjects"
+          <div
+            v-for="(project, pIdx) in cardinalProjects"
             :key="project.id"
-            :project="project"
-          />
+            v-reveal="pIdx * 75"
+            class="flex"
+          >
+            <ProjectCard
+              :project="project"
+              class="w-full"
+            />
+          </div>
         </div>
       </section>
 
       <section
         v-if="standaloneProjects.length > 0"
+        v-reveal
         class="space-y-6 pt-4 border-t border-[#bee4d8]/10"
       >
         <div class="flex items-center justify-between gap-2">

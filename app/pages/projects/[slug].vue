@@ -137,7 +137,7 @@ useSeoMeta({
             :href="project.links.github"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#ebe9d3] text-[#070f0f] font-mono text-xs font-bold hover:bg-[#f6f5e6] transition-colors cut-corner-sm"
+            class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#ebe9d3] text-[#070f0f] font-mono text-xs font-bold hover:bg-[#f6f5e6] transition-all duration-200 hover:-translate-y-0.5 cut-corner-sm btn-sheen interactive-tap active:scale-[0.98]"
           >
             <UIcon
               name="i-simple-icons-github"
@@ -199,7 +199,10 @@ useSeoMeta({
       </header>
 
       <!-- Overview -->
-      <section class="space-y-4">
+      <section
+        v-reveal
+        class="space-y-4"
+      >
         <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#34d3aa]">
           <TacticalCross
             tone="mint"
@@ -218,7 +221,10 @@ useSeoMeta({
       </section>
 
       <!-- Architecture & CLI -->
-      <section class="border border-[#bee4d8]/15 hud-surface hud-corners p-6 sm:p-8 space-y-5">
+      <section
+        v-reveal
+        class="border border-[#bee4d8]/15 hud-surface hud-corners hud-corners-hover p-6 sm:p-8 space-y-5"
+      >
         <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#ebe9d3]">
           <TacticalCross
             tone="signal"
@@ -256,7 +262,10 @@ useSeoMeta({
       </section>
 
       <!-- Capabilities -->
-      <section class="space-y-5">
+      <section
+        v-reveal
+        class="space-y-5"
+      >
         <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#34d3aa]">
           <TacticalCross
             tone="cream"
@@ -316,13 +325,14 @@ useSeoMeta({
 
       <!-- Prev / Next Project Navigation -->
       <nav
+        v-reveal
         class="pt-8 border-t border-[#bee4d8]/12 grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs"
         aria-label="Adjacent projects"
       >
         <NuxtLink
           v-if="prevProject"
           :to="localePath(`/projects/${prevProject.slug}`)"
-          class="p-4 border border-[#bee4d8]/12 bg-[#0c1717] hover:border-[#34d3aa]/45 transition-colors group"
+          class="p-4 border border-[#bee4d8]/12 bg-[#0c1717] hover:border-[#34d3aa]/45 card-hover-lift group"
         >
           <span class="text-[10px] text-[#83a39a] uppercase block mb-1">← {{ locale === 'ru' ? 'Предыдущий' : 'Previous' }}</span>
           <span class="text-sm font-semibold text-[#f0efe2] group-hover:text-[#34d3aa] transition-colors">{{ prevProject.name }}</span>
@@ -332,7 +342,7 @@ useSeoMeta({
         <NuxtLink
           v-if="nextProject"
           :to="localePath(`/projects/${nextProject.slug}`)"
-          class="p-4 border border-[#bee4d8]/12 bg-[#0c1717] hover:border-[#34d3aa]/45 transition-colors text-left sm:text-right group"
+          class="p-4 border border-[#bee4d8]/12 bg-[#0c1717] hover:border-[#34d3aa]/45 card-hover-lift text-left sm:text-right group"
         >
           <span class="text-[10px] text-[#83a39a] uppercase block mb-1">{{ locale === 'ru' ? 'Следующий' : 'Next' }} →</span>
           <span class="text-sm font-semibold text-[#f0efe2] group-hover:text-[#34d3aa] transition-colors">{{ nextProject.name }}</span>
