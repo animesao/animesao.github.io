@@ -46,7 +46,7 @@ const primaryChannels = computed(() => getPrimaryChannelLinks())
 const repoLinks = computed(() => getProjectRepoLinks())
 
 const liveReleases = computed(() => [
-  { slug: 'cardinal', label: 'Cardinal', version: getVersion('cardinal') || 'v2.4.13', tone: 'signal' as const },
+  { slug: 'cardinal', label: 'Cardinal', version: getVersion('cardinal') || 'v2.5.0', tone: 'signal' as const },
   { slug: 'cardinal-wings', label: 'Wings', version: getVersion('cardinal-wings') || 'v0.5.20', tone: 'mint' as const },
   { slug: 'cardinal-panel', label: 'Panel', version: getVersion('cardinal-panel') || 'v0.6.7', tone: 'cream' as const },
   { slug: 'cardinal-blueprints', label: 'Blueprints', version: getVersion('cardinal-blueprints') || '27', tone: 'mint' as const }
@@ -479,11 +479,22 @@ useSeoMeta({
           :key="note.id"
           v-reveal="idx * 90"
           :to="localePath(`/notes/${note.slug}`)"
-          class="group flex flex-col border border-[#bee4d8]/14 bg-[#0c1717] hover:bg-[#102020] hover:border-[#34d3aa]/50 p-6 sm:p-8 hud-corners hud-corners-hover card-hover-lift"
+          class="group flex flex-col border bg-[#0c1717] hover:bg-[#102020] hover:border-[#34d3aa]/50 p-6 sm:p-8 hud-corners hud-corners-hover card-hover-lift"
+          :class="[
+            notesData.length % 2 === 1 && idx === 0
+              ? 'lg:col-span-2 border-[#34d3aa]/30'
+              : 'border-[#bee4d8]/14'
+          ]"
         >
           <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#83a39a] mb-4">
-            <span class="inline-flex items-center gap-2 text-[#34d3aa]">
+            <span class="inline-flex flex-wrap items-center gap-2 text-[#34d3aa]">
               <span>LOG // 0{{ idx + 1 }}</span>
+              <span
+                v-if="note.badge"
+                class="px-2 py-0.5 text-[10px] font-semibold bg-[#e05a47]/15 text-[#e05a47] border border-[#e05a47]/40"
+              >
+                {{ note.badge[locale as 'ru' | 'en'] }}
+              </span>
               <span class="text-[#bee4d8]/25">·</span>
               <span>{{ note.category[locale as 'ru' | 'en'] }}</span>
             </span>

@@ -77,20 +77,20 @@ export const projectsData: ProjectItem[] = [
       ru: [
         'Cardinal решает фундаментальную задачу запуска изолированных рабочих нагрузок на Linux без громоздкой инфраструктуры daemon-сервисов. В отличие от традиционных решений с непрерывно работающим root-демоном, Cardinal выполняет запуск изолированного процесса и завершает управляющий контекст, снижая потребление памяти хоста.',
         'Рантайм поддерживает загрузку и распаковку OCI-образов из реестров, мостовую и host-сеть, динамическое управление портами без перезапуска контейнера (cardinal port add/rm), живой мониторинг ресурсов через cgroups v2 (cardinal stats), подключение через Unix socket (cardinal attach) и кластерную оркестрацию.',
-        'Проект распространяется в форматах .deb, .rpm, .apk, .snap, а также в виде самодостаточного AppImage и статического бинарника.'
+        'Проект распространяется в GitHub Releases в форматах .deb, .rpm, .pkg.tar.zst, .apk и статических .tar.gz архивах (amd64 / arm64), а также в виде amd64 AppImage с cosign-подписями и каналами установки stable/dev.'
       ],
       en: [
         'Cardinal addresses the challenge of running isolated Linux workloads without the memory and process overhead of persistent background daemons. Unlike traditional container platforms that rely on a continuous daemon, Cardinal spawns container processes and releases host overhead.',
         'The runtime natively supports pulling and extracting OCI images from container registries, bridge and host networking, dynamic port mapping without container restarts (cardinal port add/rm), real-time cgroups v2 resource metrics (cardinal stats), Unix-socket attachments (cardinal attach), and cluster orchestration.',
-        'Distributed via native .deb, .rpm, .apk, .snap packages, self-contained AppImage bundles, and raw static binaries.'
+        'Distributed via GitHub Releases as native .deb, .rpm, .pkg.tar.zst, and .apk packages, static .tar.gz archives (amd64 / arm64), and an amd64 AppImage with cosign signatures plus stable/dev installer channels.'
       ]
     },
     status: 'active-dev',
     statusLabel: {
-      ru: 'Активная разработка · v2.4.x',
-      en: 'Active Development · v2.4.x'
+      ru: 'Активная разработка · v2.5.x',
+      en: 'Active Development · v2.5.x'
     },
-    versionBadge: 'v2.4.13',
+    versionBadge: 'v2.5.0',
     license: 'Apache-2.0',
     language: 'Go',
     technologies: ['Go', 'Linux Namespaces', 'cgroups v2', 'OverlayFS', 'iptables', 'OCI Specification', 'Unix Sockets'],

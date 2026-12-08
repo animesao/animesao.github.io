@@ -44,6 +44,15 @@ export interface NoteItem {
     ru: string
     en: string
   }
+  badge?: {
+    ru: string
+    en: string
+  }
+  externalUrl?: string
+  externalLabel?: {
+    ru: string
+    en: string
+  }
   takeaways: {
     ru: string[]
     en: string[]
@@ -52,6 +61,204 @@ export interface NoteItem {
 }
 
 export const notesData: NoteItem[] = [
+  {
+    id: 'cardinal-v2-5-0-release',
+    slug: 'cardinal-v2-5-0-release',
+    title: {
+      ru: 'Вышел Cardinal v2.5.0: каналы установки stable/dev, закрытие аудита безопасности и переписанная документация',
+      en: 'Cardinal v2.5.0 Released: stable/dev Installer Channels, Security Audit Remediation, and Rewritten Docs'
+    },
+    summary: {
+      ru: 'Разбор всех изменений в github.com/animesao/cardinal от v2.4.13 до v2.5.0 (29 коммитов, 174 файла): релизы v2.4.14, v2.4.15 и v2.5.0, Go 1.26.11, memfd exec-helper, mTLS для кластера, per-container network policy, потоковое V3-шифрование бэкапов и переименование snap в cardinal-cli.',
+      en: 'Full breakdown of changes in github.com/animesao/cardinal from v2.4.13 to v2.5.0 (29 commits, 174 files): releases v2.4.14, v2.4.15, and v2.5.0, Go 1.26.11, memfd exec-helper, cluster mTLS, per-container network policy, streaming V3 backup encryption, and snap rename to cardinal-cli.'
+    },
+    category: {
+      ru: 'Новости релизов',
+      en: 'Release News'
+    },
+    badge: {
+      ru: 'НОВОЕ · v2.5.0',
+      en: 'NEW · v2.5.0'
+    },
+    date: '2026-12-07',
+    readTime: {
+      ru: '6 мин чтения',
+      en: '6 min read'
+    },
+    tags: ['Cardinal', 'Release', 'v2.5.0', 'Security', 'Go 1.26.11', 'Installers', 'Packaging'],
+    relatedProjectSlug: 'cardinal',
+    relatedProjectLabel: {
+      ru: 'Смотреть Cardinal Runtime',
+      en: 'Explore Cardinal Runtime'
+    },
+    externalUrl: 'https://github.com/animesao/cardinal/releases/tag/v2.5.0',
+    externalLabel: {
+      ru: 'Релиз v2.5.0 на GitHub',
+      en: 'View v2.5.0 on GitHub'
+    },
+    takeaways: {
+      ru: [
+        'В v2.5.0 (2026-12-07) нет изменений Go-кода относительно v2.4.15 — релиз полностью привёл в порядок README, документацию, форматы артефактов и snap-пакет `cardinal-cli`.',
+        'В v2.4.15 (2026-12-07) закрыты находки аудита безопасности v2.4.14: host-owned `memfd` для `exec-helper`, обязательный API-токен `cardinal serve`, запрет plaintext HTTP для `/cluster/*` (403) + mTLS, V3 AES-GCM бэкапы с HMAC-SHA256 и переход на Go 1.26.11.',
+        'Появились каналы установки `stable` и `dev` в `install.sh` (Linux) и `install.ps1` (Windows) с фиксацией коммита, а `scripts/version.sh` теперь формирует точные версии бинарников по ветке.',
+        'Исправлен pull с Docker Hub в строгом режиме allowlist (`validateTokenRealm` + `validateRedirectURL` для CDN), а `v2.4.14` (2026-11-08) усилил изоляцию healthcheck, `cardinal cp` и защиту от symlink traversal.'
+      ],
+      en: [
+        'v2.5.0 (2026-12-07) contains no Go runtime changes beyond v2.4.15 — it focuses on rewriting README, fixing packaging metadata, correcting release format docs, and renaming the snap package to `cardinal-cli`.',
+        'v2.4.15 (2026-12-07) remediated the v2.4.14 security audit: host-owned `memfd` `exec-helper`, mandatory `cardinal serve` token, plaintext rejection on `/cluster/*` (403) with mTLS, streaming V3 AES-GCM backups with HMAC-SHA256, and Go 1.26.11.',
+        'Added `stable` and `dev` installer channels in `install.sh` (Linux) and `install.ps1` (Windows) with commit pinning, plus branch-aware binary version strings via `scripts/version.sh`.',
+        'Fixed Docker Hub pulls in strict allowlist mode (`validateTokenRealm` + CDN `validateRedirectURL`), building on v2.4.14 (2026-11-08) hardening for healthchecks, `cardinal cp`, and symlink traversal protection.'
+      ]
+    },
+    sections: [
+      {
+        title: {
+          ru: '1. Обзор обновлений: от v2.4.13 до v2.5.0',
+          en: '1. Release Timeline: From v2.4.13 to v2.5.0'
+        },
+        content: {
+          ru: 'С момента версии v2.4.13 (28 октября 2026) в репозитории github.com/animesao/cardinal вышли три последовательных релиза: v2.4.14 (8 ноября), крупный v2.4.15 (7 декабря) и актуальный v2.5.0 (7 декабря). Суммарно диапазон v2.4.13...v2.5.0 включает 29 коммитов и затрагивает 174 файла. Ветка develop полностью синхронизирована с main.',
+          en: 'Since v2.4.13 (October 28, 2026), github.com/animesao/cardinal shipped three consecutive releases: v2.4.14 (November 8), the major v2.4.15 update (December 7), and v2.5.0 (December 7). Together, v2.4.13...v2.5.0 spans 29 commits across 174 changed files, with develop fully synced to main.'
+        },
+        callout: {
+          ru: 'Важная деталь из CHANGELOG: в самом v2.5.0 нет изменений Go-кода относительно v2.4.15. Поведение рантайма идентично v2.4.15 — релиз v2.5.0 закрепляет обновлённую документацию, упаковку snap и точный список публикуемых форматов.',
+          en: 'Important note from CHANGELOG: v2.5.0 introduces no Go code changes beyond v2.4.15. Runtime behavior matches v2.4.15; this release updates packaging, documentation, and version markers.'
+        }
+      },
+      {
+        title: {
+          ru: '2. Что изменилось в v2.5.0: документация, форматы и cardinal-cli',
+          en: '2. What Changed in v2.5.0: Docs, Release Formats & cardinal-cli'
+        },
+        content: {
+          ru: 'В v2.5.0 полностью переписан README и выверен по реальному коду cmd/ и internal/: исправлены примеры флагов запуска (-n и -e вместо неподдерживаемых --name и --env; длинные формы --image, --cmd, --workdir, --network, --memory, --cpus), добавлен полный справочник команд, флагов cardinal run, полей cardinal.toml и переменных окружения. Также уточнён статус seccomp/apparmor: встроенный seccomp-профиль применяется к каждому контейнеру, а пользовательские --seccomp-profile и --apparmor-profile явно отклоняются при старте вместо тихого игнорирования. Snap-пакет переименован в cardinal-cli (имя зарегистрировано в Snap Store, алиас cardinal удалён, версия читается из VERSION через adopt-info, сборка на Go 1.26.11), а из install-snap.md и running.md (RU/EN) убраны ошибочные упоминания о публикации .snap в GitHub Releases — сейчас snap собирается из исходников через snapcraft.',
+          en: 'v2.5.0 rewrites README.md from scratch against the actual cmd/ and internal/ code: examples now use supported run flags (-n and -e instead of invalid --name/--env, plus --image, --cmd, --workdir, --network, --memory, --cpus), accompanied by complete references for commands, cardinal run flags, cardinal.toml fields, and environment variables. The security table clarifies that the built-in seccomp filter applies to every container while custom --seccomp-profile and --apparmor-profile flags are explicitly refused on startup rather than silently ignored. The snap package was renamed to cardinal-cli (registered on the Snap Store, removing the cardinal alias, deriving version from VERSION via adopt-info, pinned to Go 1.26.11), and install-snap.md / running.md (EN/RU) now accurately note that .snap files are not attached to GitHub Releases yet.'
+        },
+        code: {
+          language: 'txt',
+          caption: 'Фактические артефакты релиза v2.5.0 на GitHub Releases',
+          snippet: `Native packages (amd64 & arm64):
+  cardinal_2.5.0_{amd64,arm64}.deb
+  cardinal_2.5.0_{amd64,arm64}.rpm
+  cardinal_2.5.0_{amd64,arm64}.pkg.tar.zst
+  cardinal_2.5.0_{amd64,arm64}.apk
+
+Archives & AppImage:
+  cardinal_2.5.0_linux_{amd64,arm64}.tar.gz
+  cardinal_2.5.0_amd64.AppImage (+ .sha256)
+
+Checksums & Signatures:
+  cardinal_2.5.0_checksums.txt
+  SHA256SUMS.txt + SHA256SUMS.txt.bundle (cosign)`
+        }
+      },
+      {
+        title: {
+          ru: '3. Каналы установки stable / dev и версии бинарников (v2.4.15)',
+          en: '3. stable / dev Installer Channels & Binary Versioning (v2.4.15)'
+        },
+        content: {
+          ru: 'Установщики для Linux (install.sh) и Windows (install.ps1) получили поддержку двух каналов — stable и dev. Канал stable выбран по умолчанию (включая неинтерактивные запуски в CI и cron) и ставит последний подписанный релиз из main. Канал dev собирает ветку develop из исходников с зафиксированным тулчейном Go (install.sh проверяет SHA-256 архива) и не подписывается. При необходимости можно закрепить конкретный 40-символьный коммит через CARDINAL_SOURCE_COMMIT или -SourceCommit. Параллельно добавлен скрипт scripts/version.sh: релизные теги печатают v2.5.0, сборки из develop — v<VERSION>-dev+<sha7>, а остальные ветки — v<VERSION>+<sha7> вместо прежнего имени ветки.',
+          en: 'Both the Linux (install.sh) and Windows (install.ps1) installers now support stable and dev channels. The default stable channel (also chosen automatically in non-interactive CI/cron sessions) installs the latest signed release from main. The dev channel builds the develop branch from source using a pinned Go toolchain (with SHA-256 verification in install.sh) and is unsigned. Specific 40-hex commits can be pinned via CARDINAL_SOURCE_COMMIT or -SourceCommit. Alongside this, scripts/version.sh gives binaries accurate branch-aware version strings: tag builds report v2.5.0, develop builds report v<VERSION>-dev+<sha7>, and other branches report v<VERSION>+<sha7>.'
+        },
+        code: {
+          language: 'bash',
+          caption: 'Установка stable / dev на Linux и Windows',
+          snippet: `# Linux: stable (последний подписанный релиз, без интерактивного вопроса)
+curl -fsSL https://raw.githubusercontent.com/animesao/cardinal/main/install.sh | sudo CARDINAL_CHANNEL=stable bash
+
+# Linux: dev (сборка develop из исходников)
+curl -fsSL https://raw.githubusercontent.com/animesao/cardinal/main/install.sh | sudo CARDINAL_CHANNEL=dev bash
+
+# Linux: фиксация конкретного коммита develop
+curl -fsSL https://raw.githubusercontent.com/animesao/cardinal/main/install.sh | sudo CARDINAL_CHANNEL=dev CARDINAL_SOURCE_COMMIT=<40-hex> bash
+
+# Windows PowerShell (сборка CLI из исходников)
+.\\install.ps1 -Channel dev
+.\\install.ps1 -Channel stable -SourceCommit <40-hex>`
+        }
+      },
+      {
+        title: {
+          ru: '4. Закрытие аудита безопасности v2.4.14 и переход на Go 1.26.11',
+          en: '4. Security Audit Remediation & Go 1.26.11 Upgrade'
+        },
+        content: {
+          ru: 'Самый крупный инженерный блок вошёл в v2.4.15 (коммит 2de02be) — комплексное закрытие находок аудита безопасности v2.4.14 и обновление Go до 1.26.11 (закрывает уязвимости net/http и утилиты go по данным govulncheck). Все 13 Go-пакетов прошли go test ./... -count=1, а затронутые пакеты (включая internal/container) — go test -race.',
+          en: 'The largest engineering milestone shipped in v2.4.15 (commit 2de02be), addressing the v2.4.14 security audit findings across runtime, networking, cluster RPC, registries, backups, and auditing, while bumping the toolchain to Go 1.26.11 (picking up net/http and go command fixes flagged by govulncheck). All 13 Go packages passed go test ./... -count=1, with go test -race passing across changed packages including internal/container.'
+        },
+        code: {
+          language: 'txt',
+          caption: 'Ключевые изменения безопасности в v2.4.15',
+          snippet: `Runtime & Sandboxing:
+  • exec-helper запускается из host-owned memfd (fail-closed); используется для top, cp и healthcheck
+  • Заблокированы mknod/mknodat и CAP_MKNOD (seccomp + dangerous-cap gate)
+  • RUN-шаги билдера работают в песочнице с исправленным порядком сброса capabilities
+  • Обязательный cgroups v2, дефолтный лимит 512 PID, сериализация start/prune
+  • Убраны авто-мутации UFW и IP forwarding из blueprint и network
+
+Network, API & Cluster:
+  • Per-container --network-policy на отдельной veth-цепочке до запуска init
+  • Блокировка metadata/loopback и link-local egress на пользовательских мостах
+  • Удалён неиспользуемый глобальный default-deny путь (internal/network/segmentation.go)
+  • cardinal serve не запускается без API-токена (включая loopback)
+  • /cluster/* отклоняет plaintext HTTP с 403 (HIGH-07); кластерный RPC требует mTLS
+  • Ограниченные буферы exec/логов, rate limiter и сериализованный скейлинг FaaS
+
+Registry, Backups & Audit:
+  • validateTokenRealm (включая auth.docker.io) — исправлен pull с Docker Hub в strict mode
+  • validateRedirectURL — разрешены CDN-редиректы, запрещены небезопасные схемы/порты/внутренние IP
+  • Бэкапы: обязательный HMAC-SHA256 sidecar на restore (--allow-unverified как escape hatch)
+  • Потоковое V3 чанковое шифрование AES-GCM с индексным AAD (legacy V2 читается)
+  • cardinal backup verify теперь возвращает exit code 1 при сбое проверки
+  • Аудит-лог lifecycle-событий (CARDINAL_AUDIT_LOG=1 для CLI, ретеншен 30 дней)
+  • Проверка keyless cosign-подписей (scripts/verify-release.sh) и SHA-pinned GitHub Actions`
+        },
+        callout: {
+          ru: 'Известное ограничение v2.4.15 / v2.5.0: на GitHub-hosted E2E runner-ах хост отклоняет read-only перемонтирование /proc/sys и /sys. Сейчас перемонтирование выполняется в режиме best-effort: контейнер запускается, а в лог выводится предупреждение с указанием пути.',
+          en: 'Known limitation in v2.4.15 / v2.5.0: on GitHub-hosted E2E runners, read-only remounts of /proc/sys and /sys are refused by the host. Remounting is currently best-effort: the container starts and logs a warning naming the affected path.'
+        }
+      },
+      {
+        title: {
+          ru: '5. Что было усилено ранее в v2.4.14 (2026-11-08)',
+          en: '5. Earlier Isolation Hardening in v2.4.14 (2026-11-08)'
+        },
+        content: {
+          ru: 'Промежуточный релиз v2.4.14 заложил основу для изоляции вспомогательных операций: execHealthcheck (internal/container/start.go) был переведён на exec-helper с context.WithTimeout, сброшенными capabilities и очищенным окружением демона; CopyFromContainer и CopyToContainer (internal/container/cp.go) получили непривилегированное выполнение через exec-helper для защиты от подменённых /bin/tar и /bin/sh внутри контейнера; в InitContainer (internal/container/init.go) рекурсивные Chown/Chmod для томов стали явно пропускать символические ссылки, блокируя symlink traversal за пределы смонтированного тома.',
+          en: 'The preceding v2.4.14 release hardened helper execution paths: execHealthcheck (internal/container/start.go) began routing through exec-helper with context.WithTimeout, dropped capabilities, and sanitized daemon environment variables; CopyFromContainer and CopyToContainer (internal/container/cp.go) moved to unprivileged capability-dropped execution to protect hosts from tampered container /bin/tar or /bin/sh binaries; and InitContainer (internal/container/init.go) started skipping symlinks during recursive volume Chown/Chmod operations to prevent traversal escapes.'
+        }
+      },
+      {
+        title: {
+          ru: '6. Быстрое обновление и актуальный синтаксис запуска',
+          en: '6. Upgrading & Verified Run Syntax'
+        },
+        content: {
+          ru: 'Обновить уже установленный узел на v2.5.0 можно встроенной командой cardinal update (проверяет подпись манифеста) или через скрипт install.sh. В качестве напоминания ниже — актуальный пример запуска контейнера с верными флагами из README v2.5.0 (используйте -n вместо --name и свободный порт хоста, так как :8080 зарезервирован за cardinal-wings).',
+          en: 'Existing hosts can upgrade to v2.5.0 using the built-in cardinal update command (which verifies signed release manifests) or by re-running install.sh. Below is a verified example matching the v2.5.0 README syntax (use -n rather than --name, and avoid :8080 when cardinal-wings is running on the host).'
+        },
+        code: {
+          language: 'bash',
+          caption: 'Обновление узла и проверка версии',
+          snippet: `# Обновление установленного бинарника
+sudo cardinal update
+
+# Проверка версии и готовности ядра Linux
+cardinal version
+cardinal doctor
+
+# Пример запуска с актуальными флагами v2.5.0
+cardinal run -d \\
+  --restart always \\
+  -n web \\
+  -p 8081:80 \\
+  --memory 512m --cpus 1 \\
+  nginx:alpine`
+        }
+      }
+    ]
+  },
   {
     id: 'panel-wings-architecture',
     slug: 'panel-wings-architecture',
