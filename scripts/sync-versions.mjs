@@ -24,7 +24,7 @@ const repos = {
 }
 
 let existingVersions = {
-  'cardinal': 'v2.4.13',
+  'cardinal': 'v2.5.0',
   'cardinal-wings': 'v0.5.20',
   'cardinal-panel': 'v0.6.7',
   'cardinal-blueprints': '27 blueprints'

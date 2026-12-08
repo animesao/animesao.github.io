@@ -66,6 +66,8 @@ export default defineNuxtConfig({
         '/en/stack',
         '/notes',
         '/en/notes',
+        '/notes/cardinal-v2-5-0-release',
+        '/en/notes/cardinal-v2-5-0-release',
         '/notes/panel-wings-architecture',
         '/en/notes/panel-wings-architecture',
         '/notes/daemonless-runtime-principles',

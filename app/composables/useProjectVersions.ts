@@ -2,7 +2,7 @@ import { ref, onMounted } from 'vue'
 import { baselineVersions } from '~/data/versions'
 
 const versions = ref<Record<string, string>>({
-  'cardinal': baselineVersions.cardinal || 'v2.4.13',
+  'cardinal': baselineVersions.cardinal || 'v2.5.0',
   'cardinal-wings': baselineVersions['cardinal-wings'] || 'v0.5.20',
   'cardinal-panel': baselineVersions['cardinal-panel'] || 'v0.6.7',
   'cardinal-blueprints': baselineVersions['cardinal-blueprints'] || '27 blueprints'

@@ -59,7 +59,7 @@ interface TerminalTab {
 }
 
 const tabs = computed<TerminalTab[]>(() => {
-  const cardinalVer = getVersion('cardinal') || 'v2.4.13'
+  const cardinalVer = getVersion('cardinal') || 'v2.5.0'
   const wingsVer = getVersion('cardinal-wings') || 'v0.5.20'
   const panelVer = getVersion('cardinal-panel') || 'v0.6.7'
 

@@ -63,10 +63,10 @@ export const en = {
     viewFullStack: 'Open Full Stack Catalog'
   },
   notesSection: {
-    eyebrow: 'ENGINEERING JOURNAL',
-    title: 'Latest Notes',
-    subtitle: 'Deep dives into real Cardinal, Wings, and Panel architecture plus Linux container internals.',
-    viewAll: 'All Notes'
+    eyebrow: 'NEWS & JOURNAL',
+    title: 'News & Notes',
+    subtitle: 'Cardinal release updates and deep dives into real Wings, Panel, and Linux container internals.',
+    viewAll: 'All Posts'
   },
   workflowSection: {
     eyebrow: 'METHODOLOGY & AI',
@@ -80,10 +80,10 @@ export const en = {
     notice: 'All software is distributed under open-source licenses on GitHub.'
   },
   notes: {
-    title: 'Notes & Publications',
-    subtitle: 'Technical writings on Cardinal, systems programming in Go, and AI-assisted workflows.',
+    title: 'News & Notes',
+    subtitle: 'Cardinal release news, technical writings on systems programming in Go, and AI-assisted workflows.',
     emptyTitle: 'Section in Preparation',
-    emptyDesc: 'Real engineering notes covering Cardinal internals, container runtimes, and AI-assisted development.'
+    emptyDesc: 'Release news and engineering notes covering Cardinal internals, container runtimes, and AI-assisted development.'
   },
   projectDetail: {
     overview: 'Project Overview',

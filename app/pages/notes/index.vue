@@ -45,6 +45,12 @@ useSeoMeta({
             <span class="text-[#34d3aa] font-semibold">
               LOG // 0{{ idx + 1 }}
             </span>
+            <span
+              v-if="note.badge"
+              class="px-2 py-0.5 bg-[#e05a47]/15 text-[#e05a47] border border-[#e05a47]/40 text-[11px] font-semibold"
+            >
+              {{ note.badge[locale as 'ru' | 'en'] }}
+            </span>
             <span class="px-2 py-0.5 bg-[#34d3aa]/10 text-[#34d3aa] border border-[#34d3aa]/25 text-[11px]">
               {{ note.category[locale as 'ru' | 'en'] }}
             </span>
