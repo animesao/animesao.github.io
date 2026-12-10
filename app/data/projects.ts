@@ -372,6 +372,128 @@ export const projectsData: ProjectItem[] = [
     isFeatured: true
   },
   {
+    id: 'nexa',
+    slug: 'nexa',
+    name: 'Nexa',
+    role: {
+      ru: 'Независимая система управления пакетами, репозиториями и окружениями для Linux',
+      en: 'Independent Linux package, repository, version, build, dependency & environment management system'
+    },
+    tagline: {
+      ru: 'Не заменяет пакетный менеджер дистрибутива. Не требует Nix. Работает на любом Linux.',
+      en: 'Does not replace your distro package manager. Does not require Nix. Runs on any Linux.'
+    },
+    summary: {
+      ru: 'Самостоятельная система управления пакетами для Linux на Rust: Nix-бэкенд (повторное использование хранилища Nix, NAR-архивов и бинарных кэшей) и нативные бэкенды (apt, dnf, pacman, zypper, apk, xbps, portage), плюс Flatpak, Snap и AppImage. Надёжная модель разрешения, транзакционные профили с откатом, подписанные репозитории и TUF, CycloneDX SBOM в каждом релизе.',
+      en: 'Independent Rust-based Linux package management system with a Nix backend (reusing the Nix store, NAR archives, and binary caches) and native backends (apt, dnf, pacman, zypper, apk, xbps, portage), plus Flatpak, Snap, and AppImage. Deterministic resolution, transactional profiles with rollback, signed repositories with TUF, and a CycloneDX SBOM in every release.'
+    },
+    fullDescription: {
+      ru: [
+        'Nexa — самостоятельная система управления пакетами, репозиториями, версиями, сборками, зависимостями и программными окружениями для Linux. Она не заменяет пакетный менеджер вашего дистрибутива и не требует Nix: на Debian она использует apt, на NixOS — Nix, а ядро системы независимо от дистрибутива, при этом каждый бэкенд является адаптером, реализующим один контракт.',
+        'Движок опирается на декларативный манифест package.toml, подписанные каналы репозиториев, детерминированный резолвер с учётом конфликтов, транзакционные изменения профиля с откатом до предыдущего поколения и CLI, который Treats пользовательский профиль как полноценный объект первого класса.',
+        'Каждый релиз включает архив с бинарным файлом и документацией, файл SHA-256, манифест проверки (SHA-256, размер, verdict file, собственная --version для каждого артефакта) и SBOM в формате CycloneDX, собранный из Cargo.lock. Артефакты публикуются как на GitHub Releases, так и как универсальные пакеты в GitHub Packages, а также как Docker-образ на ghcr.io/animesao/nexa.',
+        'Проект находится в статусе pre-1.0 и считается незавершённым. В репозитории rust-toolchain.toml закреплён инструментарий 1.91.0, при этом для сборки достаточно Rust 1.85+. В CI на каждом пуше и теге запускаются fmt, check, test и clippy с -D warnings — это единственные контрольные точки качества, и в коде запрещён unsafe, unwrap вне тестов и подавление предупреждений.'
+      ],
+      en: [
+        'Nexa is an independent package management system for Linux: a Nix backend that reuses the Nix store, NAR archives and binary caches, and a set of native backends that drive the package manager your distribution already ships (apt, dnf, pacman, zypper, apk, xbps, portage), plus optional Flatpak, Snap, and AppImage integration. It does not replace your distro\'s package manager and it does not need Nix — on Debian it can use apt, on NixOS it uses Nix, and the core is distribution-independent with each backend as a single-trait adapter.',
+        'The engine rests on a declarative package.toml manifest, signed repository channels, a deterministic resolver with conflict awareness, transactional profile changes with rollback to the previous generation, and a CLI that treats the user profile as a first-class object.',
+        'Every release ships a tarball with the nexa binary and documentation, a SHA-256 digest, a verification manifest (per artifact: SHA-256, size, file verdict, the artifact\'s own --version), and a CycloneDX SBOM generated from Cargo.lock. Artifacts are published both on GitHub Releases and as generic packages on GitHub Packages, and as a Docker image on ghcr.io/animesao/nexa.',
+        'Nexa is pre-1.0 and incomplete. The pinned toolchain is 1.91.0 in rust-toolchain.toml; Rust 1.85 or newer is enough to build. CI runs fmt, check, test, and clippy with -D warnings on every push and tag — those four commands are the only quality gate, and the workspace denies unsafe_code, forbids unwrap outside tests, and suppresses no warnings.'
+      ]
+    },
+    status: 'active-dev',
+    statusLabel: {
+      ru: 'Активная разработка · v0.1.x',
+      en: 'Active Development · v0.1.x'
+    },
+    versionBadge: 'v0.1.4',
+    license: 'Apache-2.0',
+    language: 'Rust',
+    technologies: ['Rust', 'Linux', 'Nix', 'TUF', 'ed25519', 'Package Management', 'Cross-distribution', 'SBOM', 'Semantic Versioning'],
+    ecosystemRole: 'standalone',
+    links: {
+      github: 'https://github.com/animesao/nexa'
+    },
+    architecture: {
+      ru: 'Пакетный манифест package.toml → подписанный репозиторий (HTTPS) → резолвер (версии, зависимости, конфликты) → план (подлежит просмотру, выполняется один раз) → транзакция (сначала сборка, потом переключение профиля) → поколение профиля с откатом. Бэкенд Nix скрыт за одним трейтом-адаптером; нативные бэкенды управляют системными менеджерами пакетов напрямую. Безопасность: ed25519-подписи, метаданные TUF (root/timestamp/snapshot/targets), канонический JSON, проверка архивов перед установкой.',
+      en: 'package.toml manifest → signed repository index (HTTPS) → resolver (versions, dependencies, conflicts) → plan (reviewable, applied once) → transaction (build first, then profile switch) → profile generation with rollback. The Nix backend is hidden behind a single adapter trait; native backends drive system package managers directly. Security: ed25519 signatures, TUF metadata (root/timestamp/snapshot/targets), canonical JSON, and digest-pinned archive verification before any install.'
+    },
+    commandExample: 'nexa search browser\nnexa info firefox\nnexa install firefox\nnexa list\nnexa history\nnexa rollback --generation 3\nnexa verify\nnexa doctor\nnexa repo add mine https://packages.example.org/ --root-key <fingerprint>\nnexa sync mine',
+    features: [
+      {
+        title: { ru: 'Независимость от дистрибутива', en: 'Distribution-Independent' },
+        description: { ru: 'Не заменяет пакетный менеджер дистрибутива и не требует Nix: на Debian использует apt, на NixOS — Nix, ядро системы дистрибутивно-независимо', en: 'Does not replace the distro package manager and does not require Nix: uses apt on Debian, Nix on NixOS, with distribution-independent core' },
+        implemented: true
+      },
+      {
+        title: { ru: 'Nix как деталь реализации', en: 'Nix as an Implementation Detail' },
+        description: { ru: 'Повторное использование хранилища Nix, NAR-архивов и бинарных кэшей поверх собственного слоя: манифесты package.toml, подписанные каналы, резолвер, транзакции и профили', en: 'Reuses the Nix store, NAR archives and binary caches on top of its own layer: package.toml manifests, signed channels, resolver, transactions, and profiles' },
+        implemented: true
+      },
+      {
+        title: { ru: 'Нативные бэкенды дистрибутивов', en: 'Native Distribution Backends' },
+        description: { ru: 'apt+dpkg, dnf (и dnf5 по псевдониму), pacman, zypper, apk, xbps, portage — один каркас адаптера и одна таблица спецификаций; Argv только, блокировки сообщаются и никогда не удаляются, проверка привилегий до запуска', en: 'apt+dpkg, dnf (and dnf5 by alias), pacman, zypper, apk, xbps, portage — one adapter frame and one spec table; argv only, lock files reported and never removed, privilege checked before spawning' },
+        implemented: true
+      },
+      {
+        title: { ru: 'Поддержка Flatpak, Snap и AppImage', en: 'Flatpak, Snap & AppImage Support' },
+        description: { ru: 'Flatpak только из пользовательских удалённых репозиториев (удалённое добавление запрещено), Snap сообщает о недоступности при не запущенном snapd, AppImage с проверкой контрольной суммы и хранением в каталоге пользователя', en: 'Flatpak only from user-configured remotes (no remote-add), Snap reported unavailable when snapd is not running, AppImage digest-verified and stored in the user\'s own directory' },
+        implemented: true
+      },
+      {
+        title: { ru: 'Детерминированный резолвер', en: 'Deterministic Resolver' },
+        description: { ru: 'Полный порядок по восемнадцати документированным ключам с приоритетом доверия перед версией и тринадцатью типизированными причинами отклонения, чтобы ничего не терялось бесследно; --json с пояснением выбора', en: 'Total order over eighteen documented keys with trust compared before version and thirteen typed rejection reasons so nothing is dropped silently; --json explains the choice' },
+        implemented: true
+      },
+      {
+        title: { ru: 'Транзакционные профили и откат', en: 'Transactional Profiles & Rollback' },
+        description: { ru: 'Построение плана, проверка и применение за одну транзакцию; неудачная сборка никогда не затрагивает профиль; история фиксирует все операции, включая завершившиеся неудачей; откат к любому предыдущему поколению', en: 'Plan construction, verification, and single-transaction apply; a failed build never touches the profile; history records every operation including failures; rollback to any prior generation' },
+        implemented: true
+      },
+      {
+        title: { ru: 'Подписанные репозитории и проверка артефактов', en: 'Signed Repositories & Artifact Verification' },
+        description: { ru: 'HTTPS не равно подлинность: метаданные репозитория подписаны по TUF, артефакты привязаны к контрольным суммам внутри подписанных метаданных; первый раз Trust устанавливается явно через --root-key; верификация после установки через nexa verify', en: 'HTTPS is not authenticity: repository metadata is TUF-signed and artifacts are digest-pinned inside signed metadata; first-use trust established explicitly via --root-key; post-install verification via nexa verify' },
+        implemented: true
+      },
+      {
+        title: { ru: 'Мультиархитектурные релизы', en: 'Multi-Architecture Releases' },
+        description: { ru: 'Статические бинарники для x86_64 и aarch64 в каждом релизе; скрипт установки поддерживает armv7l и ppc64le с предупреждением при отсутствии заранее собранных бинарников', en: 'Static binaries for x86_64 and aarch64 in every release; installer script supports armv7l and ppc64le with a warning when pre-built binaries are not available' },
+        implemented: true
+      },
+      {
+        title: { ru: 'Прозрачность цепочки поставок', en: 'Supply Chain Transparency' },
+        description: { ru: 'SBOM в формате CycloneDX из Cargo.lock в каждом релизе, манифест проверки для каждого артефакта (SHA-256, размер, verdict file, собственная --version), CI-верификация релиза с повторной проверкой контрольной суммы и запуском nexa --version', en: 'CycloneDX SBOM from Cargo.lock in every release, per-artifact verification manifest (SHA-256, size, file verdict, the artifact\'s own --version), release verification CI that rechecks the tarball digest and runs nexa --version' },
+        implemented: true
+      },
+      {
+        title: { ru: 'Кросс-платформенная проверка в CI', en: 'Cross-Platform CI Coverage' },
+        description: { ru: 'Статический бинарник проверяется внутри контейнеров Debian 12, Ubuntu 24.04, Fedora 40, Arch Linux, Alpine 3.20, openSUSE Tumbleweed, Void и Gentoo stage3; отдельный job парсит реальный вывод apt-cache и dpkg-query; aarch64 выполняется нативно на ubuntu-24.04-arm и внутри двух ARM-контейнеров', en: 'Static binary tested inside Debian 12, Ubuntu 24.04, Fedora 40, Arch Linux, Alpine 3.20, openSUSE Tumbleweed, Void, and Gentoo stage3 containers; a separate job parses real apt-cache and dpkg-query output; aarch64 executed natively on ubuntu-24.04-arm and inside two ARM containers' },
+        implemented: true
+      },
+      {
+        title: { ru: 'Документированный JSON-контракт CLI', en: 'Documented CLI JSON Contract' },
+        description: { ru: 'Каждая команда принимает --json для машинно-читаемого вывода, --profile NAME для выбора профиля, --config PATH для чтения конкретного файла конфигурации; коды выхода стабильны: 0 — успех, 1 — исправимая проблема, 2 — неправильный вызов, 3 — внутренняя ошибка', en: 'Every command accepts --json for machine-readable output, --profile NAME to pick a profile, --config PATH to read a specific config file; exit codes are stable: 0 success, 1 a fixable problem, 2 a malformed invocation, 3 an internal failure' },
+        implemented: true
+      },
+      {
+        title: { ru: 'Пакетный бэкенд с маршрутизацией', en: 'Package Backend Routing' },
+        description: { ru: 'nexa install, nexa upgrade и nexa remove выполняют изменение через менеджер, которому принадлежит пакет, а не всегда через транзакционный движок Nix; маршрутизатор выбирает бэкенд, идентификатор, возможности, привилегии и каждое отклонение с причиной', en: 'nexa install, nexa upgrade, and nexa remove perform a change through the manager that owns the package rather than always through the Nix transaction engine; the router chooses backend, identifier, capabilities, privilege, and every rejection with a reason' },
+        implemented: true
+      },
+      {
+        title: { ru: 'History, doctor, verify, clean', en: 'History, doctor, verify, clean' },
+        description: { ru: 'nexa history показывает каждую операцию, включая завершившиеся неудачей; nexa doctor проверяет способность машины устанавливать что-либо; nexa verify проверяет, что пути хранилища ещё совпадают и профиль не дрейфует; nexa clean запускает сборку мусора бэкенда после предварительного списка', en: 'nexa history shows every operation including failures; nexa doctor checks whether the machine can install anything at all; nexa verify checks that store paths still match and the profile has not drifted; nexa clean runs the backend\'s garbage collection after listing what it would free' },
+        implemented: true
+      },
+      {
+        title: { ru: 'Системные команды NixOS', en: 'NixOS System Commands' },
+        description: { ru: 'nexa system status / plan / generations / rebuild / rollback работают с поколениями NixOS по явно вызванной команде; бинарник не редактирует конфигурацию пользователя и не запускает пересборку без явного согласия', en: 'nexa system status / plan / generations / rebuild / rollback operate on NixOS generations on an explicitly invoked command; the binary does not edit the user\'s NixOS configuration and does not trigger a rebuild without explicit consent' },
+        implemented: true
+      }
+    ],
+    isFeatured: false
+  },
+  {
     id: 'animesao-site',
     slug: 'animesao-site',
     name: 'animesao.work.gd',

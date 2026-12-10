@@ -485,5 +485,305 @@ cardinal stats pg-main`
         }
       }
     ]
+  },
+  {
+    id: 'nexa-launch-v0-1-4',
+    slug: 'nexa-launch-v0-1-4',
+    title: {
+      ru: 'Вышел Nexa v0.1.4: независимая система управления пакетами для Linux на Rust',
+      en: 'Nexa v0.1.4 Released: An Independent Rust-Based Package Manager for Linux'
+    },
+    summary: {
+      ru: 'Nexa — самостоятельная система управления пакетами, репозиториями, версиями, сборками, зависимостями и программными окружениями для Linux: Nix-бэкенд поверх хранилища Nix, NAR-архивов и бинарных кэшей, нативные бэкенды apt/dnf/pacman/zypper/apk/xbps/portage, Flatpak/Snap/AppImage, детерминированный резолвер, транзакционные профили с откатом, подписанные репозитории по TUF, ed25519-подписи и CycloneDX SBOM в каждом релизе. Первый публичный релиз v0.1.0 вышел 15 сентября 2026, v0.1.4 — 10 декабря 2026.',
+      en: 'Nexa is an independent package management system for Linux: a Nix backend reusing the Nix store, NAR archives, and binary caches, native backends for apt, dnf, pacman, zypper, apk, xbps, and portage, plus Flatpak, Snap, and AppImage; a deterministic resolver, transactional profiles with rollback, TUF-signed repositories, ed25519 signatures, and a CycloneDX SBOM in every release. v0.1.0 shipped September 15, 2026; v0.1.4 is the latest release as of December 10, 2026.'
+    },
+    category: {
+      ru: 'Новости релизов',
+      en: 'Release News'
+    },
+    badge: {
+      ru: 'НОВОЕ · v0.1.4',
+      en: 'NEW · v0.1.4'
+    },
+    date: '2026-12-10',
+    readTime: {
+      ru: '7 мин чтения',
+      en: '7 min read'
+    },
+    tags: ['Nexa', 'Rust', 'Linux', 'Package Manager', 'Nix', 'TUF', 'SBOM', 'Cross-distribution', 'Release'],
+    relatedProjectSlug: 'nexa',
+    relatedProjectLabel: {
+      ru: 'Смотреть Nexa на GitHub',
+      en: 'Explore Nexa on GitHub'
+    },
+    externalUrl: 'https://github.com/animesao/nexa/releases/tag/v0.1.4',
+    externalLabel: {
+      ru: 'Релиз v0.1.4 на GitHub',
+      en: 'View v0.1.4 on GitHub'
+    },
+    takeaways: {
+      ru: [
+        'Nexa — независимая система управления пакетами для Linux на Rust: не заменяет пакетный менеджер дистрибутива и не требует Nix, ядро системы дистрибутивно-независимо, каждый бэкенд — адаптер с одним контрактом.',
+        'Архитектура: package.toml → подписанный репозиторий (HTTPS) → резолвер → план → транзакция (сначала сборка, потом переключение профиля) → поколение с откатом; Nix скрыт за одним трейтом-адаптером.',
+        'Каждый релиз включает архив с бинарным файлом, SHA-256-файл, манифест проверки (SHA-256, размер, verdict file, --version для каждого артефакта) и CycloneDX SBOM; артефакты на GitHub Releases и GitHub Packages, плюс Docker-образ на ghcr.io/animesao/nexa.',
+        'В релизе v0.1.4 самое свежее из уже реализованного — добавление репозитория через nexa repo add --root-key, синхронизация через nexa sync для автономных запросов, и работу с Flatpak/Snap/AppImage с проверкой digest при скачивании.',
+        'Nexa pre-1.0: nexa-build, pkgs.nexa в Nix и Nexa Center (GUI) ещё не реализованы; подпись релизных артефактов выполняется вручную по внешнему протоколу, см. docs/security/key-management.md.'
+      ],
+      en: [
+        'Nexa is an independent Rust-based package manager for Linux: it does not replace your distro\'s package manager and does not require Nix; the core is distribution-independent with each backend as a single-trait adapter.',
+        'Architecture: package.toml manifest → signed repository (HTTPS) → resolver → plan → transaction (build first, then profile switch) → profile generation with rollback; the Nix backend stays behind a single adapter trait.',
+        'Every release ships a tarball, a SHA-256 digest file, a verification manifest (SHA-256, size, file verdict, the artifact\'s own --version), and a CycloneDX SBOM; artifacts live on GitHub Releases and GitHub Packages, with a Docker image on ghcr.io/animesao/nexa.',
+        'In v0.1.4 the newest shipped capabilities are nexa repo add with --root-key for pinning signed channel roots, nexa sync for verified offline copies that power offline --json queries, and Flatpak/Snap/AppImage handling with digest-verified downloads.',
+        'Nexa is pre-1.0: nexa-build, the pkgs.nexa Nix derivation, and Nexa Center (Qt/QML GUI) are not implemented; release artifacts are unsigned and a human signs the manifest out of band per docs/security/key-management.md.'
+      ]
+    },
+    sections: [
+      {
+        title: {
+          ru: '1. Что такое Nexa и зачем он появился',
+          en: '1. What Nexa Is and Why It Exists'
+        },
+        content: {
+          ru: 'Nexa — самостоятельная система управления пакетами, репозиториями, версиями, сборками, зависимостями и программными окружениями для Linux. Она решает одну фундаментальную задачу: дать пользователю детерминированный, проверяемый и составной способ устанавливать программное обеспечение из нескольких источников, не заменяя при этом пакетный менеджер, который уже стоит в системе, и не требуя Nix, если его нет.',
+          en: 'Nexa is an independent package management system for Linux addressing one fundamental problem: giving users a deterministic, verifiable, composable way to install software from multiple sources without replacing the package manager the system already has, and without requiring Nix if it is not present.'
+        },
+        callout: {
+          ru: 'Дизайн-правило №1: слоистая, а не монолитная архитектура. Каждый крейт несёт одну ответственность и имеет свой README, описывающий её. Бэкенд меняется; CLI — тонкая оболочка над вызовами библиотек.',
+          en: 'Design rule 1: layered, not monolithic. Each crate has one responsibility and a README that states it. The backend is swappable; the CLI is a thin shell over library calls.'
+        }
+      },
+      {
+        title: {
+          ru: '2. Два семейства бэкендов: Nix и нативные дистрибутивы',
+          en: '2. Two Backend Families: Nix and Native Distributions'
+        },
+        content: {
+          ru: 'Nexa имеет два семейства бэкендов. Nix-бэкенд повторно использует хранилище Nix, NAR-архивы и бинарные кэши вместо изобретения контент-адресованного хранения, добавляя поверх них собственный слой: декларативный манифест package.toml, подписанные каналы репозиториев, резолвер, транзакционные изменения профиля с откатом и CLI, который Treats профиль пользователя как полноценный объект первого класса. Это не обёртка над nix-env: у Nexa свой формат пакетов, свои репозитории, свои правила разрешения и своя модель безопасности, а Nix остаётся деталью реализации, скрытой за одним трейтом.',
+          en: 'Nexa has two backend families. The Nix backend reuses the Nix store, NAR archives, and binary caches instead of reinventing content-addressed storage, and adds its own layer above them: a declarative package.toml manifest, signed repository channels, a resolver, transactional profile changes with rollback, and a CLI that treats the user profile as a first-class object. It is not a wrapper around nix-env — Nexa has its own package format, its own repositories, its own resolution rules, and its own safety model; Nix stays behind one trait.'
+        },
+        code: {
+          language: 'txt',
+          caption: 'Пайплайн разрешения и установки в Nexa',
+          snippet: `package.toml  ──►  repository index  ──►  resolver  ──►  plan  ──►  transaction  ──►  profile
+   (data)          (signed, HTTPS)      (versions,   (review-  (build first,     (generation,
+                                          conflicts)   able)      apply once)       rollback)`
+        },
+        callout: {
+          ru: 'Нативные бэкенды (apt, dnf, pacman, zypper, apk, xbps, portage) управляют системными менеджерами пакетов напрямую. nexa install/upgrade/remove выполняют изменение через менеджер, которому принадлежит пакет, а не всегда через транзакционный движок Nix.',
+          en: 'Native backends (apt, dnf, pacman, zypper, apk, xbps, portage) drive the system package managers directly. nexa install/upgrade/remove perform a change through the manager that owns the package rather than always through the Nix transaction engine.'
+        }
+      },
+      {
+        title: {
+          ru: '3. Что изменилось в v0.1.4: источники, синхронизация и приложения',
+          en: '3. What Is in v0.1.4: Sources, Sync & Applications'
+        },
+        content: {
+          ru: 'Релиз v0.1.4 продолжает ряд изменений, начатый в v0.1.2, и закрепляет уже готовое в стабильную ветку. В числе существенных добавлений: источники пакетов как отдельный контракт (крейт nexa-source с собственным словарем возможностей, отдельным от Capability) — четыре источника: Nixpkgs через nix CLI, AUR через RPC с проверкой PKGBUILD, релизы GitHub с выбором архива по архитектуре, libc, версии glibc и доступному менеджеру, и любые каталоги Nexa, доверие которых выводится из подписных ключей. Синхронизация через nexa sync с проверкой подписанных репозиториев и установкой доверия при первом использовании, что позволяет запрашивать --json-ответы автономно от сети. Приложения: Flatpak (только из пользовательских удалённых репозиториев), Snap (сообщает о недоступности при не запущенном snapd) и AppImage (проверка digest, хранение в собственном каталоге пользователя).',
+          en: 'Release v0.1.4 continues the work begun in v0.1.2 and stabilizes what is already implemented. Notable additions: package sources as a separate contract (the nexa-source crate with a capability vocabulary distinct from Capability) — four sources: Nixpkgs through the nix CLI, the AUR through its RPC with PKGBUILD review, GitHub Releases with asset selection by architecture, libc, glibc version, and available manager, and any Nexa catalogue whose trust derives from its signing keys. Verified repository synchronisation via nexa sync, establishing first-use trust explicitly and powering offline --json queries. Applications: Flatpak (only from user-configured remotes, never remote-add), Snap (reported unavailable when snapd is not running, which is normal), and AppImage (digest-verified downloads stored in the user\'s own directory).'
+        },
+        code: {
+          language: 'bash',
+          caption: 'Работа с репозиториями и синхронизация в Nexa',
+          snippet: `# Добавить репозиторий с явным корнем доверия
+nexa repo add mine https://packages.example.org/ --root-key <fingerprint>
+
+# Проверить и загрузить в локальную копию
+nexa sync mine
+
+# Поиск и информация теперь работают автономно от сети
+nexa search browser --json
+nexa info firefox
+
+# Установка — сначала сборка, потом одно переключение профиля
+nexa install firefox
+
+# Удаление через менеджер, которому принадлежит пакет
+nexa remove firefox
+
+# История всех операций, включая завершившиеся неудачей
+nexa history
+
+# Проверка: пути хранилища ещё совпадают? Профиль не дрейфует?
+nexa verify
+
+# Диагностика: способна ли машина устанавливать что-либо?
+nexa doctor`
+        }
+      },
+      {
+        title: {
+          ru: '4. Архитектура безопасности: TUF, ed25519 и проверка артефактов',
+          en: '4. Security Architecture: TUF, ed25519 & Artifact Verification'
+        },
+        content: {
+          ru: 'Безопасность в Nexa явная и документированная. HTTPS не считается гарантией подлинности: метаданные репозитория подписаны по модели TUF (root, timestamp, snapshot, targets), артефакты привязаны к контрольным суммам внутри подписанных метаданных, а первый раз доверие устанавливается явно через --root-key при добавлении репозитория. Скачиваемые файлы проверяются: скачивающий источник возвращает digest того, что действительно пришло, рядом с опубликованным, и несовпадение отвергается, а не только предупреждается. В репозитории docs/security/ содержится модель угроз (threat-model.md) и протокол управления ключами (key-management.md). Крейт nexa-security предоставляет ed25519-подписи, роли TUF, канонический JSON, безопасный для store-path осмотр архивов и политику доверия, которая по умолчанию отвергает unfree и restricted лицензии.',
+          en: 'Security in Nexa is explicit and documented. HTTPS is not treated as authenticity: repository metadata is TUF-signed (root, timestamp, snapshot, targets), artifacts are digest-pinned inside signed metadata, and first-use trust is established explicitly via --root-key when adding a repository. Downloads are verified: a source\'s download returns the digest of what actually arrived beside the digest it published, and a mismatch is refused rather than merely warned about. The docs/security/ directory holds the threat model and the key-management protocol. The nexa-security crate provides ed25519 signatures, TUF roles, canonical JSON, store-path-safe archive inspection, and a trust policy that refuses unfree and restricted licences by default.'
+        },
+        callout: {
+          ru: 'Ограничение текущей версии: релизные артефакты не подписаны. Человек подписывает манифест out of band, следуя docs/security/key-management.md, до того как релиз объявляется. CI ничего не подписывает и ничего не публикует из-за этого — это сделано осознанно.',
+          en: 'Current version limitation: release artifacts are unsigned. A human signs the manifest out of band, following docs/security/key-management.md, before the release is announced. CI signs nothing and publishes nothing from CI — this is by design.'
+        }
+      },
+      {
+        title: {
+          ru: '5. Качество, CI и кросс-платформенная проверка',
+          en: '5. Quality, CI & Cross-Platform Validation'
+        },
+        content: {
+          ru: 'Пространство работы — Rust 2024 с закреплённым инструментарием 1.91.0 в rust-toolchain.toml; для сборки достаточно Rust 1.85+. В CI на каждом пуше и теге запускаются четыре команды — fmt, check, test и clippy с -D warnings — и это единственные контрольные точки качества. Пространство запрещает unsafe_code, unwrap вне тестов и подавление предупреждений. Статический бинарник проверяется внутри контейнеров Debian 12, Ubuntu 24.04, Fedora 40, Arch Linux, Alpine 3.20, openSUSE Tumbleweed, Void и Gentoo stage3 с утверждениями обнаружения, обнаружения менеджеров, версии и возможностей; отдельный apt-job парсит реальный вывод apt-cache и dpkg-query. aarch64 выполняется нативно на ubuntu-24.04-arm и внутри двух ARM-контейнеров.',
+          en: 'The workspace is Rust 2024 with a pinned toolchain of 1.91.0 in rust-toolchain.toml; Rust 1.85 or newer is enough to build. CI runs exactly four commands on every push and tag — fmt, check, test, and clippy with -D warnings — and those are the only quality gate. The workspace denies unsafe_code, forbids unwrap outside tests, and suppresses no warnings. The static binary is tested inside Debian 12, Ubuntu 24.04, Fedora 40, Arch Linux, Alpine 3.20, openSUSE Tumbleweed, Void, and Gentoo stage3 containers, asserting detection, manager discovery, version, and capabilities; a separate apt job parses real apt-cache and dpkg-query output. aarch64 is executed natively on ubuntu-24.04-arm and inside two ARM containers.'
+        },
+        code: {
+          language: 'bash',
+          caption: 'Локальные контрольные точки качества (то же, что в CI)',
+          snippet: `# Требования: Rust >= 1.85 (закреплён 1.91.0 в rust-toolchain.toml)
+cargo fmt --all -- --check
+cargo check --workspace --all-targets
+cargo test  --workspace --all-targets
+cargo clippy --workspace --all-targets
+
+# Репозиторий запрещает unsafe_code и unwrap вне тестов.
+# Clippy с -D warnings — это единственный gate.`
+        }
+      },
+      {
+        title: {
+          ru: '6. Текущий статус, известные ограничения и куда движется проект',
+          en: '6. Current Status, Known Limitations & Direction'
+        },
+        content: {
+          ru: 'Nexa — pre-1.0 и считается незавершённым. В релизе v0.1.4 реализовано и протестировано: манифест package.toml с валидацией и JSON-схемой, безопасность (ed25519, TUF, архивы, политика), репозиторий (подписанные индексы, кэш, локальный реестр), бэкенд-контракты (PackageBackend и SystemBackend с словарём Capability), Nix-адаптер, платформа (os-release, архитектура, libc, init, привилегии, обнаружение менеджеров), нативные бэкенды для семи менеджеров, приложения (Flatpak, Snap, AppImage), схема манифеста 2 с [[variants]], резолвер, профили, транзакции, подписи и цепочки, издательская конвейерная часть, синхронизация, команды CLI (platform, backend list/info/doctor/forget, source list/info/search, resolve, install, upgrade, remove, update, history, rollback, verify, doctor, clean, system status/plan/generations/rebuild/rollback). Не реализовано планируемого: nexa-build и инструменты сборщика (init/test/inspect), pkgs.nexa Nix-производная, Nexa Center (Qt/QML GUI) — последний не стартовал по дизайну, требуется стабильный API.',
+          en: 'Nexa is pre-1.0 and incomplete. Implemented and tested in v0.1.4: the package.toml model with validation and JSON Schema, security (ed25519, TUF, archives, trust policy), repository (signed indexes, cache, local registry), backend contracts (PackageBackend and SystemBackend with the Capability vocabulary), the Nix adapter, platform (os-release, architecture, libc, init, privilege, manager discovery), native backends for seven managers, applications (Flatpak, Snap, AppImage), manifest schema 2 with [[variants]], resolver, profiles, transactions, signing and chains, the publication pipeline, synchronisation, and CLI commands (platform, backend list/info/doctor/forget, source list/info/search, resolve, install, upgrade, remove, update, history, rollback, verify, doctor, clean, system status/plan/generations/rebuild/rollback). Not implemented of the roadmap: nexa-build and builder tooling (init/test/inspect), the pkgs.nexa Nix derivation, and Nexa Center (Qt/QML GUI) — the GUI has not started, by design, because it needs a stable API first.'
+        },
+        callout: {
+          ru: 'Принцип разработки: ничего не публикуется в репозитории, и нет команды, заявленной в дорожной карте, которая существует в виде заглушки. Команда появляется, когда она работает. См. ROADMAP.md для плана фаз и DECISIONS.md для уже принятых решений.',
+          en: 'Development rule: nothing in this repository is published, and no command advertised in the roadmap exists in stub form. A command appears when it works. See ROADMAP.md for the phase plan and DECISIONS.md for the choices already made.'
+        }
+      }
+    ]
+  },
+  {
+    id: 'cardinal-nexa-integration-work',
+    slug: 'cardinal-nexa-integration-work',
+    title: {
+      ru: 'Cardinal и Nexa: подготовка упаковки Cardinal как кандидата Nexa и что изменилось после v2.5.0',
+      en: 'Cardinal Meets Nexa: Preparing the Runtime as a Nexa Package Candidate and What Changed After v2.5.0'
+    },
+    summary: {
+      ru: 'Cardinal v2.5.0 вышел 7 декабря 2026 — серьёзный релиз каналов установки stable/dev, закрытия аудита безопасности v2.4.14 и переписанной документации. После него репозиторий github.com/animesao/cardinal пошёл на подготовку к упаковке Cardinal как кандидата Nexa: привязка сборочного флейка Nexa к зафиксированной ревизии Cardinal, проверка флейка на нативных amd64 и arm64 раннерах, ручная CI-сборка пакета и проверка установочного скрипта на пяти дистрибутивах. В заметке — что именно сделано, какие инфраструктурные контракты Nexa задействованы, и где проект сейчас находится (v2.5.1 ещё не релиз).',
+      en: 'Cardinal v2.5.0 shipped December 7, 2026 — a significant release covering stable/dev installer channels, remediation of the v2.4.14 security audit, and rewritten documentation. Since then, the github.com/animesao/cardinal repository has been preparing to package Cardinal as a Nexa candidate: pinning the Nexa build flake to a locked Cardinal revision, verifying the flake on native amd64 and arm64 runners, exercising the publish build in manual CI, and testing the installer script across five distributions. This note covers what was done, which Nexa contracts are involved, and where the project stands (v2.5.1 is not yet a release).'
+    },
+    category: {
+      ru: 'Интеграции и инфраструктура',
+      en: 'Integrations & Infrastructure'
+    },
+    date: '2026-12-10',
+    readTime: {
+      ru: '6 мин чтения',
+      en: '6 min read'
+    },
+    tags: ['Cardinal', 'Nexa', 'Package Management', 'Nix', 'CI/CD', 'SBOM', 'Cross-distribution', 'v2.5.0'],
+    relatedProjectSlug: 'cardinal',
+    relatedProjectLabel: {
+      ru: 'Смотреть Cardinal Runtime',
+      en: 'Explore Cardinal Runtime'
+    },
+    externalUrl: 'https://github.com/animesao/cardinal/compare/v2.5.0...main',
+    externalLabel: {
+      ru: 'Сравнение v2.5.0…main на GitHub',
+      en: 'View v2.5.0…main diff on GitHub'
+    },
+    takeaways: {
+      ru: [
+        'Cardinal v2.5.0 (2026-12-07) не содержит изменений Go-кода относительно v2.4.15 — это релиз, приводящий в порядок документацию, форматы релиза и snap-пакет cardinal-cli. Все изменения после v2.5.0 посвящены подготовке к упаковке Cardinal как кандидата Nexa.',
+        'Ключевой инженерный блок — привязка Nix-флейка Nexa к зафиксированной ревизии Cardinal: это гарантирует воспроизводимость сборки бинарника nexa и точное совпадение SBOM с инструкциями Cargo.lock, используемыми в самом Nexa.',
+        'Флейк проверяется на нативных amd64 и arm64 раннерах, а ручная CI-сборка (manual dispatch) проходит через nexa publish build, чтобы убедиться, что пакет Cardinal корректно зарегистрирован в каталоге Nexa.',
+        'Скрипт установки scripts/install.sh, который уже поддерживал armv7l и ppc64le с предупреждением при отсутствии заранее собранных бинарников, проверен на Debian, Ubuntu, Fedora, Alpine и openSUSE в контейнерах.',
+        'В релизе v2.5.1 пока нет — коммиты после v2.5.0 (с 10 декабря) готовят метаданные релиза и обновляют пакет Nexa для кандидата Cardinal 2.5.1, но тег пока не создан.'
+      ],
+      en: [
+        'Cardinal v2.5.0 (2026-12-07) contains no Go code changes beyond v2.4.15 — it is a release focused on bringing documentation, release formats, and the snap package cardinal-cli into order. All changes after v2.5.0 are about preparing to package Cardinal as a Nexa candidate.',
+        'The key engineering milestone is pinning the Nexa build flake to a locked Cardinal revision, which guarantees reproducibility of the nexa binary build and exact SBOM alignment with the Cargo.lock instructions Nexa itself consumes.',
+        'The flake is verified on native amd64 and arm64 runners, and the manual CI publish build exercises nexa publish build end to end, confirming that the Cardinal package is correctly registered in the Nexa catalogue.',
+        'The installer script scripts/install.sh, which already supports armv7l and ppc64le with a warning when pre-built binaries are missing, has been tested on Debian, Ubuntu, Fedora, Alpine, and openSUSE containers.',
+        'There is no v2.5.1 release yet — commits after v2.5.0 (from December 10 onward) prepare release metadata and update the Nexa package for the Cardinal 2.5.1 candidate, but no tag has been created.'
+      ]
+    },
+    sections: [
+      {
+        title: {
+          ru: '1. Cardinal v2.5.0: краткий контур по уже освещённому',
+          en: '1. Cardinal v2.5.0: A Quick Recap of What Is Already Covered'
+        },
+        content: {
+          ru: 'Релиз v2.5.0 (7 декабря 2026) уже разобран в заметке cardinal-v2-5-0-release. Кратко повторим контур, чтобы не начинать с нуля: это релиз без изменений Go-кода относительно v2.4.15; он переписывает README против реального кода cmd/ и internal/, исправляет примеры флагов запуска (-n и -e вместо неподдерживаемых --name/--env), добавляет полный справочник команд и флагов, уточняет статус seccomp/apparmor (встроенный профиль применяется, кастомные явно отклоняются), переименовывает snap-пакет в cardinal-cli и убирает ошибочные упоминания о публикации .snap в GitHub Releases. Каналы установки stable/dev появились в v2.4.15 вместе с фиксацией коммита и branch-aware версиями бинарников через scripts/version.sh.',
+          en: 'Release v2.5.0 (December 7, 2026) is already covered in the cardinal-v2-5-0-release note. To avoid restarting from zero: it contains no Go code changes beyond v2.4.15; it rewrites README.md against the actual cmd/ and internal/ code, fixes run flag examples (-n and -e instead of unsupported --name/--env), adds complete command and flag references, clarifies the seccomp/apparmor status (the built-in profile applies, custom profiles are explicitly refused), renames the snap package to cardinal-cli, and removes incorrect mentions of .snap publication on GitHub Releases. The stable/dev installer channels and branch-aware binary versioning via scripts/version.sh landed in v2.4.15.'
+        },
+        callout: {
+          ru: 'Важный контекст: ничего нового в рантайме Cardinal после v2.5.0 не появилось. Все коммиты после 7 декабря направлены на подготовку к упаковке Cardinal как кандидата Nexa — это заметка о том, что именно сделано в этот период.',
+          en: 'Important context: nothing new in the Cardinal runtime itself has appeared after v2.5.0. Every commit after December 7 is about preparing to package Cardinal as a Nexa candidate — this note is about what exactly was done in that period.'
+        }
+      },
+      {
+        title: {
+          ru: '2. Почему Cardinal упаковывается в Nexa',
+          en: '2. Why Cardinal Is Being Packaged into Nexa'
+        },
+        content: {
+          ru: 'Cardinal — статический бинарный файл ~5 МБ на Go, распространяемый в собственных форматах (.deb, .rpm, .pkg.tar.zst, .apk, .tar.gz, AppImage). В экосистеме Nexa он становится одним из пакетов, который можно устанавливать через не зависящий от дистрибутива механизм: nexa install cardinal установит сторонний пакет точно так же, как firefox или любой другой, с таким же резолвером, историей, проверкой и откатом. Для этого требуется, чтобы Cardinal был представлен в каталоге Nexa в виде манифеста package.toml с правильной схемой, версией, зависимостями и источниками, а также чтобы процесс его публикации был проверяемым и воспроизводимым.',
+          en: 'Cardinal is a static ~5 MB Go binary distributed in its own formats (.deb, .rpm, .pkg.tar.zst, .apk, .tar.gz, AppImage). In the Nexa ecosystem, it becomes one of the packages installable through a distribution-independent mechanism: nexa install cardinal would install the third-party package exactly like firefox or any other, with the same resolver, history, verification, and rollback. For that to work, Cardinal must be represented in the Nexa catalogue as a package.toml manifest with the correct schema, version, dependencies, and sources, and the process of publishing it must be verifiable and reproducible.'
+        }
+      },
+      {
+        title: {
+          ru: '3. Инфраструктура упаковки: флейк, CI и скрипт установки',
+          en: '3. Packaging Infrastructure: Flake, CI & Installer'
+        },
+        content: {
+          ru: 'Подготовка начинается с привязки сборочного флейка Nexa к зафиксированной ревизии Cardinal. Точка фиксации выбрана так, чтобы SBOM релиза Nexa, собранный из Cargo.lock, точно соответствовал инструкциям, используемым в собственном build-пайплайне Nexa — это создаёт единый контракт прозрачности: один и тот же SBOM описывает и то, что внутри самого Nexa, и то, как Cardinal в него попадает. Флейк проверяется на двух нативных раннерах — amd64 и arm64 — чтобы убедиться, что воспроизводимость сохраняется на обеих архитектурах, на которых статические бинарники Cardinal выпускаются. Далее идёт ручная CI-сборка: workflow .github/workflows/installer-test.yml (тестирует install.sh на Debian, Ubuntu, Fedora, Alpine и openSUSE в контейнерах) и .github/workflows/release-verify.yml (проверяет контрольную сумму релизного архива и запускает nexa --version после пуша тега). Эти workflow-ы не новые в Cardinal — они появились в процессе подготовки к упаковке и существуют, чтобы гарантировать, что добавление Cardinal в каталог Nexa не нарушит существующие гарантии качества. Наконец, scripts/install.sh — установочный скрипт, который уже поддерживал armv7l (ARMv7) и ppc64le (POWER) с предупреждением при отсутствии заранее собранных бинарников. В контексте упаковки Cardinal в Nexa он должен уметь устанавливать cardinal через механизм Nexa, когда система уже настроена на использование репозитория Nexa, и проверять контрольную сумму скачанного артефакта перед установкой.',
+          en: 'The packaging work starts with pinning the Nexa build flake to a locked Cardinal revision. The pinned revision is chosen so that the Nexa release SBOM, generated from Cargo.lock, exactly matches the instructions used in Nexa\'s own build pipeline — this creates a single transparency contract: the same SBOM describes both what is inside Nexa itself and how Cardinal enters it. The flake is verified on two native runners — amd64 and arm64 — to confirm reproducibility holds on both architectures Cardinal static binaries are shipped for. Next comes the manual CI build: .github/workflows/installer-test.yml (tests install.sh on Debian, Ubuntu, Fedora, Alpine, and openSUSE containers) and .github/workflows/release-verify.yml (verifies the release tarball digest and runs nexa --version after tag push). These workflows are not new to Cardinal — they were added during the packaging preparation to guarantee that adding Cardinal to the Nexa catalogue does not break existing quality guarantees. Finally, scripts/install.sh — the installer script that already supports armv7l and ppc64le with a warning when pre-built binaries are not available. In the context of packaging Cardinal into Nexa, it must be able to install cardinal via the Nexa mechanism when the system is already configured to use the Nexa repository, and to verify the downloaded artifact\'s digest before installing.'
+        }
+      },
+      {
+        title: {
+          ru: '4. Что именно содержится в коммитах после v2.5.0',
+          en: '4. What the Post-v2.5.0 Commits Actually Contain'
+        },
+        content: {
+          ru: 'Сравнение v2.5.0...main показывает 14 коммитов, все датой 10 декабря 2026. Это не очередной релиз — это подготовка. Коммиты охватывают: документирование проверенного покрытия сборки Nexa и границ публикации, валидацию флейка Nexa с закреплённым CLI нативных раннеров, выполнение сборки публикации в ручном CI, проверку флейка на amd64 и arm64, формирование Nix-lock-данных для воспроизводимой сборки, фиксацию входов флейка, закрепление сборочной ревизии флейка, уточнение provenance закреплённой ревизии, обновление пакета Nexa для кандидата Cardinal 2.5.1, подготовку метаданных релиза Cardinal 2.5.1 и улучшения инфраструктуры бота Nexa с тестированием install.sh на пяти дистрибутивах.',
+          en: 'The v2.5.0...main comparison shows 14 commits, all dated December 10, 2026. This is not another release — it is preparation. The commits cover: documenting verified Nexa build coverage and the publication boundary, validating the Nexa flake with a pinned upstream CLI on native runners, exercising the publish build in manual CI, verifying the flake on amd64 and arm64, generating Nix lock data for reproducible Nexa builds, pinning the flake inputs, pinning the Nexa build to the locked Cardinal flake revision, clarifying the locked flake revision provenance, updating the Nexa package for the Cardinal 2.5.1 candidate, preparing Cardinal 2.5.1 release metadata, and adding Nexa-linux bot infrastructure and CI improvements that test install.sh on Debian, Ubuntu, Fedora, Alpine, and openSUSE containers.'
+        },
+        code: {
+          language: 'txt',
+          caption: '14 коммитов после v2.5.0 (все 10 декабря 2026) — подготовка, не релиз',
+          snippet: `763f1eb — Merge PR #44: arena/b03ed167-cardinal\n3e3afa0 — Update Nexa package for Cardinal 2.5.1 candidate\n09189a4 — Prepare Cardinal 2.5.1 release metadata\n80f364e — Merge PR #43: arena/b03ed167-cardinal\n7722f39 — Document verified Nexa build coverage & publication boundary\n5c7b20d — Verify Nexa flake on native amd64 and arm64 runners\ne84e1b3 — Exercise Nexa publish build in manual CI\na284cc8 — Validate Nexa manifest with pinned upstream CLI on demand\n2257d15 — Clarify locked flake revision provenance\n54c6e9c — Pin Nexa build to locked Cardinal flake revision\n497f537 — Pin Nix flake inputs for Nexa package reproducibility\n8394f83 — Generate Nix lock data for reproducible Nexa build\n7e88f07 — Expose Nexa Nix build failures as CI annotations\n976a543 — Add pinned Nexa install package and Nix build check`
+        }
+      },
+      {
+        title: {
+          ru: '5. Какие контракты Nexa задействованы в упаковке Cardinal',
+          en: '5. Which Nexa Contracts Are Involved in Packaging Cardinal'
+        },
+        content: {
+          ru: 'Упаковка Cardinal в Nexa затрагивает три контракта, определённых в репозитории Nexa. Первый — контракт манифеста (kрейт nexa-manifest): Cardinal должен быть описан в package.toml с корректной схемой 2, полем [[variants]] и контролем версии. Второй — контракт репозитория (kрейт nexa-repository): пакет Cardinal должен быть доступен через подписанный репозиторий с индексами каналов, кэшем метаданных и локальным реестром для автономной работы. Третий — контракт издательской конвейерной части (kрейт nexa-publish-core): версионирование, промоушен каналов и публикация через GitHub Releases, GitHub Packages и Docker. Контракт безопасности (kрейт nexa-security) задействован косвенно: хотя релизные артефакты не подписаны, манифест проверки (manifest.json) содержит SHA-256 каждого артефакта, и этот манифест подписывается человеком out of band.',
+          en: 'Packaging Cardinal into Nexa touches three contracts defined in the Nexa repository. The first is the manifest contract (the nexa-manifest crate): Cardinal must be described in package.toml with the correct schema 2, a [[variants]] field, and version control. The second is the repository contract (the nexa-repository crate): the Cardinal package must be available through a signed repository with channel indexes, a metadata cache, and a local registry for offline use. The third is the publication pipeline contract (the nexa-publish-core crate): versioning, channel promotion, and publishing through GitHub Releases, GitHub Packages, and Docker. The security contract (the nexa-security crate) is involved indirectly: although release artifacts are not signed, the verification manifest (manifest.json) contains the SHA-256 of every artifact, and that manifest is signed out of band by a human.'
+        }
+      },
+      {
+        title: {
+          ru: '6. Где проект сейчас: v2.5.1 ещё не релиз, версия в versions.json',
+          en: '6. Where the Project Stands: v2.5.1 Is Not a Release, versions.json Remains v2.5.0'
+        },
+        content: {
+          ru: 'На текущий момент Cardinal в репозитории github.com/animesao/cardinal находится в состоянии подготовки к релизу v2.5.1. Тег v2.5.1 ещё не создан — последний релизный тег это v2.5.0 (7 декабря 2026). Файл versions.json в репозитории сайта по-прежнему содержит v2.5.0 для cardinal — это корректно, так как versions.json отражает последний релиз, а не состояние main. Коммиты после v2.5.0 готовят meta-данные для будущего релиза, но товарный релизまだ не выпущен. Пользователи, которым нужна актуальная версия, могут использовать канал dev в install.sh для сборки из develop, или ждать релизного тега.',
+          en: 'As of now, Cardinal in the github.com/animesao/cardinal repository is in preparation for the v2.5.1 release. The v2.5.1 tag has not been created yet — the last release tag is v2.5.0 (December 7, 2026). The versions.json file in the website repository still contains v2.5.0 for cardinal — this is correct, since versions.json reflects the last release, not the state of main. Commits after v2.5.0 prepare metadata for a future release, but no shipping release has been made yet. Users who need the latest version can use the dev channel in install.sh to build from develop, or wait for the release tag.'
+        },
+        callout: {
+          ru: 'Ссылки на проект: github.com/animesao/cardinal (рантайм), github.com/animesao/nexa (упаковщик). Оба репозитория открыты, без веб-сайта кроме GitHub. Подписи релизов Cardinal — cosign (keyless), подписи релизов Nexa — ещё не автоматизированы.',
+          en: 'Project links: github.com/animesao/cardinal (runtime), github.com/animesao/nexa (packager). Both repositories are open-source with no website other than GitHub. Cardinal release signatures use cosign (keyless); Nexa release signing is not yet automated.'
+        }
+      }
+    ]
   }
 ]
